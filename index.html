@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7f6">
 <meta name="description" content="GitHub 中文使用手册：面向零编程基础产品经理、站长与 AI 协作开发者。中英对照、AI Agent 协作、CI/CD 自动化、版本发布与实战操作。">
-<title>GitHub 中文使用手册 | 产品经理 × AI 协作</title>
+<title>Five Free · 知识门户</title>
 <link rel="icon" href="./assets/icons/lucide/book-open.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/css/site.css">
 <link rel="stylesheet" href="./assets/css/flashcards.css">
 <link rel="stylesheet" href="./assets/css/responsive-v2.css">
 <link rel="stylesheet" href="./assets/css/experience-v3.css">
+<link rel="stylesheet" href="./assets/css/portal-v2.css">
 </head>
 <body>
 <div id="app">
   <header class="topbar">
     <button class="icon-btn mobile-menu" id="openMenu" aria-label="打开章节目录"><img src="./assets/icons/lucide/menu.svg" alt=""></button>
-    <a class="brand" href="#/home"><span class="brand-mark"><img src="./assets/icons/lucide/book-open.svg" alt=""></span><span class="brand-title">GitHub <b>中文手册</b><small>PRODUCT MANAGER EDITION</small></span></a>
-    <span class="top-divider"></span><span class="top-caption">从代码仓库到产品协作，一站式入门</span>
+    <a class="brand" href="#/portal"><span class="brand-mark"><img src="./assets/icons/lucide/book-open.svg" alt=""></span><span class="brand-title">Five <b>Free</b><small>KNOWLEDGE HUB</small></span></a>
+    <span class="top-divider"></span><span class="top-caption">AI 时代的个人成长与产品工程知识库</span>
     <div class="top-actions"><button class="search-trigger" id="openSearch" aria-label="搜索手册"><img src="./assets/icons/lucide/search.svg" alt=""><span>搜索菜单、术语和操作…</span><kbd>Ctrl K</kbd></button>
     <button class="icon-btn" id="toggleTheme" aria-label="切换深浅主题" title="切换主题"><img src="./assets/icons/lucide/moon.svg" alt=""></button>
     <a class="github-link" href="https://github.com/lovejiaowu-hue/five_free" target="_blank" rel="noopener"><img src="./assets/icons/lucide/code.svg" alt=""><span>GitHub 仓库</span><img class="tiny-icon" src="./assets/icons/lucide/arrow-up-right.svg" alt=""></a></div>
@@ -29,7 +30,7 @@
       <div class="sidebar-scroll" id="chapterNav"></div>
       <div class="sidebar-foot"><div class="progress-head"><span>学习进度</span><strong id="progressCount">0 / 26</strong></div><div class="progress-track"><span id="progressFill"></span></div><p>每完成一章，点选「标记已读」。进度仅保存在本机浏览器。</p><a href="https://github.com/lovejiaowu-hue/five_free" target="_blank" rel="noopener">查看本站源码 <img src="./assets/icons/lucide/external-link.svg" alt=""></a></div>
     </aside>
-    <main id="main" tabindex="-1"><div id="view" class="view"></div><footer class="site-footer"><span>GitHub 中文使用手册 · 2026-11 增补 · 非 GitHub 官方产品</span><span>图标：Lucide Icons · ISC License</span></footer></main>
+    <main id="main" tabindex="-1"><nav class="five-global-nav" aria-label="知识门户频道"><a id="fiveNavPortal" href="#/portal">首页</a><a id="fiveNavLearn" href="#/words">专业学习</a><a id="fiveNavExperience" href="#/experience">经验频道</a><a class="five-manual-link" href="#/home">GitHub 中文手册</a></nav><div id="view" class="view"></div><footer class="site-footer"><span>Five Free · 知识门户 · 非 GitHub 官方产品</span><span>图标：Lucide Icons · ISC License</span></footer></main>
     <aside class="right-rail" id="rightRail"><div class="rail-card"><span class="rail-eyebrow">ON THIS PAGE</span><div id="pageToc"></div><div class="rail-separator"></div><a class="rail-help" href="https://docs.github.com/" target="_blank" rel="noopener"><img src="./assets/icons/lucide/external-link.svg" alt=""> GitHub 官方帮助</a></div></aside>
   </div>
 </div>
@@ -38,5 +39,7 @@
 <script src="./assets/js/vocabulary.js"></script>
 <script src="./assets/js/flashcards.js"></script>
 <script src="./assets/js/reading-v3.js"></script>
+<script src="./experience-index.js"></script>
+<script src="./assets/js/portal-v2.js"></script>
 <script src="./assets/js/site.js"></script>
 </body></html>

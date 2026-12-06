@@ -16,7 +16,7 @@ try{
  pass("check-public-experience.mjs");
  pass("build-pages.mjs");
  pass("check-pages-bundle.mjs");
- if(config.published_case_ids.length===0)
+ if(config.published_case_ids.length===0&&!(config.published_method_ids??[]).length)
   assert.ok(!fs.existsSync("dist/experience"),"No cases should publish by default");
  const sample="---\ncase_id: CASE-9999\nrepository_review: approved\nredaction_review: approved\n"+
  "website_review: not_requested\nreviewed_on: 2026-11-11\n---\n"+
@@ -24,7 +24,7 @@ try{
  "这是自动测试临时生成的纯合成示例，只为检查网站发布白名单、审核状态及内容转义。" +
  "其中没有任何真实项目、个人身份、机构数据或生产配置，也不会作为真实经验提交到 Git 历史。\n";
  fs.writeFileSync(file,sample);
- fs.writeFileSync(path,JSON.stringify({schema_version:1,published_case_ids:
+ fs.writeFileSync(path,JSON.stringify({...config,published_case_ids:
   [...config.published_case_ids,id]}));
  assert.ok(!cmd("check-public-experience.mjs").ok,
   "Listing a case without independent website review must fail validation");

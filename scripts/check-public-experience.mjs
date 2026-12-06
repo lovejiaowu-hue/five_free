@@ -4,8 +4,10 @@ import path from "node:path";
 const manifest=JSON.parse(fs.readFileSync("governance/site-publications.json","utf8"));
 if(manifest.schema_version!==1 || !Array.isArray(manifest.published_case_ids))
  throw Error("Invalid site allowlist");
-const ids=manifest.published_case_ids,listed=new Set(ids);
-if(ids.some(id=>!/^CASE-\d{4}$/.test(id)) || listed.size!==ids.length)
+const methods=manifest.published_method_ids??[];
+if(!Array.isArray(methods)||methods.some(id=>!/^METHOD-\d{4}$/.test(id)))throw Error("Invalid method allowlist");
+const ids=[...manifest.published_case_ids,...methods],listed=new Set(ids);
+if(manifest.published_case_ids.some(id=>!/^CASE-\d{4}$/.test(id)) || listed.size!==ids.length)
  throw Error("Unexpected or duplicate site case ID");
 const suspicious=[
  /-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----/i,
@@ -44,13 +46,12 @@ for(const [subdir,prefix] of [["cases","CASE"],["methods","METHOD"]]){
     throw Error("Potential sensitive marker; manual review required: "+id);
   if((fields.website_review==="approved")!==listed.has(id))
     throw Error("Website-review flag differs from explicit site allowlist: "+id);
-  if(prefix==="METHOD" && listed.has(id))
-    throw Error("Method pages are not site-publication entries in V1.2");
+  if(fields.category && !["methods","cases","tools"].includes(fields.category))throw Error("Invalid experience category: "+id);
   count++;
  }
 }
 for(const id of listed)
- if(!fs.existsSync("experience/cases/"+id+".md"))
+ if(!fs.existsSync("experience/"+(id.startsWith("METHOD-")?"methods/":"cases/")+id+".md"))
   throw Error("Site-listed case missing from public folder: "+id);
 console.log("PASS: "+count+" public-reviewed experience document(s), "+listed.size+
  " website-listed case(s); independent human authorization remains mandatory");

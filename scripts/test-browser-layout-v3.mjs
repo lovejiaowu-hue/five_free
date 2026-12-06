@@ -75,7 +75,7 @@ try {
   await send("Page.enable");
   for(const [width,height,route] of [
     [1366,768,"26"],[1440,900,"1"],[1440,900,"words"],[1920,1080,"home"],
-    [390,844,"26"],[375,812,"words"]
+    [390,844,"26"],[375,812,"words"],[1440,900,"portal"],[390,844,"portal"],[1440,900,"experience"],[375,812,"experience"]
   ]) {
     await send("Emulation.setDeviceMetricsOverride", {
       width,height,deviceScaleFactor:1,mobile:width<=760,screenWidth:width,screenHeight:height
@@ -89,7 +89,12 @@ try {
     assert.equal(data.viewport,width,"Mobile/PC viewport emulation must match requested width");
     assert.ok(data.main&&data.main.width>200,"Main region not rendered");
     assert.ok(data.fullWidth-width<=3,"Horizontal overflow: "+JSON.stringify(data));
-    if(width>=761){
+    if(route==="portal"||route==="experience"){
+      assert.equal(data.sidebar.display,"none","Learning sidebar must not appear in independent channels");
+      const r=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({nav:!!document.querySelector(".five-global-nav"),heading:!!document.querySelector(".five-hero h1,.five-experience-head h1"),channels:document.querySelectorAll(".five-channel").length})'});
+      const v=JSON.parse(r.result.value);assert.ok(v.nav&&v.heading);if(route==="portal")assert.equal(v.channels,2);
+    }
+    if(width>=761&&route!=="portal"&&route!=="experience"){
       assert.equal(data.overlay.display,"none","Mobile overlay occupies desktop grid");
       assert.ok(data.sidebar.right<=data.main.x+2,"Sidebar overlaps main region");
       if(data.rail&&data.rail.display!=="none")
