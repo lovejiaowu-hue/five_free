@@ -161,21 +161,24 @@
       root.addEventListener("click", onClick);
       root.dataset.readingEvents = "1";
     }
+    var editorial=!!root.dataset.experienceReader;
     var bar = document.createElement("section");
     bar.className = "reading-toolbar";
     bar.setAttribute("aria-label", "正文阅读辅助操作");
     bar.innerHTML =
-      '<div class="reading-toolbar-main"><div class="reading-toolbar-title"><strong>阅读辅助</strong><span>中英对照 · 操作手册</span></div>' +
+      '<div class="reading-toolbar-main"><div class="reading-toolbar-title"><strong>'+(editorial?'阅读设置':'阅读辅助')+'</strong><span>'+(editorial?'经验档案 · 专注阅读':'中英对照 · 操作手册')+'</span></div>' +
       '<div class="reading-toolbar-actions"><div class="reading-font-controls" role="group" aria-label="调节正文字号">' +
       '<button type="button" data-reader-action="smaller" aria-label="缩小正文">A−</button>' +
       '<span id="readerFontValue" aria-live="polite">' + esc(sizeText()) + '</span>' +
       '<button type="button" data-reader-action="larger" aria-label="放大正文">A＋</button></div>' +
       '<button type="button" class="reading-term-toggle" data-reader-action="terms" aria-pressed="' + String(settings.terms) + '">术语突出</button>' +
       '<button type="button" class="reading-back-top" data-reader-action="top">回顶部 ↑</button>' +
-      '<button type="button" class="reading-go-cards" data-go="words">抽卡复习 →</button></div></div>' +
+      (editorial?'':'<button type="button" class="reading-go-cards" data-go="words">抽卡复习 →</button>')+'</div></div>' +
       '<div class="reading-progress" id="readerProgress" role="progressbar" aria-label="本章阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
       '<span id="readerProgressBar"></span></div>';
     article.parentNode.insertBefore(bar, article);
+    if(editorial){var headings=Array.from(article.querySelectorAll("h2,h3"));if(headings.length){var toc=document.createElement("details");toc.className="five-reader-toc";if(headings.length<=7)toc.open=true;toc.innerHTML='<summary>本文目录 <small>'+headings.length+' 个章节</small></summary><nav aria-label="本文目录">'+headings.map(function(h,i){if(!h.id)h.id="h-experience-"+i;return '<a class="'+(h.tagName==="H3"?"five-toc-sub":"")+'" href="#'+esc(h.id)+'">'+esc(h.textContent)+'</a>'}).join("")+'</nav>';article.parentNode.insertBefore(toc,article);}}
+
     var notice = document.createElement("div");
     notice.id = "readerNotice";
     notice.className = "reading-toast";

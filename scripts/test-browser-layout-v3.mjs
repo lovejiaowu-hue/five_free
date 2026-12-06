@@ -80,12 +80,12 @@ try {
   await send("Page.enable");
   for(const [width,height,route] of [
     [1366,768,"26"],[1440,900,"1"],[1440,900,"words"],[1920,1080,"home"],
-    [390,844,"26"],[375,812,"words"],[1440,900,"portal"],[390,844,"portal"],[1440,900,"experience"],[375,812,"experience"],[1440,900,"experience/practice"],[390,844,"experience/27"]
+    [390,844,"26"],[375,812,"words"],[1440,900,"portal"],[390,844,"portal"],[1440,900,"experience"],[375,812,"experience"],[1440,900,"experience/practice"],[390,844,"experience/27"],[1440,900,"static-method"],[375,812,"static-method"]
   ]) {
     await send("Emulation.setDeviceMetricsOverride", {
       width,height,deviceScaleFactor:1,mobile:width<=760,screenWidth:width,screenHeight:height
     });
-    await send("Page.navigate", {url:pathToFileURL(path.resolve(process.env.SITE_ROOT || ".", "index.html")).href+"#/"+route});
+    const staticMethod=route==="static-method";const url=staticMethod?pathToFileURL(path.resolve(process.env.SITE_ROOT||".","experience/METHOD-0001.html")).href:pathToFileURL(path.resolve(process.env.SITE_ROOT || ".", "index.html")).href+"#/"+route;await send("Page.navigate", {url});
     await sleep(900);
     const response=await send("Runtime.evaluate",{expression:measure,returnByValue:true});
     const raw=response?.result?.value;
@@ -101,13 +101,13 @@ try {
       const r=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({nav:!!document.querySelector(".five-global-nav"),heading:!!document.querySelector(".five-hero h1,.five-experience-head h1"),channels:document.querySelectorAll(".five-channel").length})'});
       const v=JSON.parse(r.result.value);assert.ok(v.nav&&v.heading);if(route==="portal")assert.equal(v.channels,2);
     }
-    if(width>=761&&!channel&&!practice){
+    if(width>=761&&!channel&&!practice&&!staticMethod){
       assert.equal(data.overlay.display,"none","Mobile overlay occupies desktop grid");
       assert.ok(data.sidebar.right<=data.main.x+2,"Sidebar overlaps main region");
       if(data.rail&&data.rail.display!=="none")
         assert.ok(data.main.right<=data.rail.x+2,"Main overlaps reading TOC");
     }
-    if(practice || route==="1"){
+    if(practice || route==="1" || staticMethod){
       assert.ok(data.article&&data.article.width>200,"Article missing");
       assert.ok(data.reader&&data.reader.width>200,"Reader toolbar missing");
       assert.ok(parseFloat(data.font)>=17,"Body font too small: "+data.font);
@@ -119,6 +119,7 @@ try {
       assert.ok(data.studio&&data.studio.width>200,"Study workspace missing");
     }
 
+    if(practice||staticMethod){const result=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({crumb:!!document.querySelector(".five-crumb [aria-current=page]"),toc:!!document.querySelector(".five-reader-toc"),titles:document.querySelectorAll("h1").length})'});const value=JSON.parse(result.result.value);assert.ok(value.crumb&&value.toc&&value.titles===1,"Experience reading hierarchy missing");}
     if(route==="1"){
       const result=await send("Runtime.evaluate",{returnByValue:true,
         expression:'(()=>{const w=document.querySelector(".reading-bilingual-wrap");const b=w&&w.querySelector("[data-table-mode=cards]");if(!b)return JSON.stringify({found:false});b.click();return JSON.stringify({found:true,card:w.classList.contains("reading-card-view"),copy:!!w.querySelector(".reading-copy-term")});})()'});
