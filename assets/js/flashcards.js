@@ -223,7 +223,7 @@
       '<span class="wc-answer-explain">' + esc(current.note) + '</span><span class="wc-answer-example wc-example-lines">' +
       formatExample(current.example) + '</span><span class="wc-tap-tip">' + icon("refresh-cw") + ' 点击返回卡片正面</span></span></button></div>' +
       '<div class="wc-card-aux"><div class="wc-card-aux-left">' + stateLabel(current) +
-      '<span class="wc-chapter-link">出处：<button data-go="' + current.chapter + '">手册第 ' + current.chapter + ' 章 ↗</button></span></div>' +
+      '<span class="wc-chapter-link">出处：<button data-go="' + (current.chapter>=18?'experience/':'') + current.chapter + '">' + (current.chapter>=18?'实战与治理 · 原第 ':'手册第 ') + current.chapter + ' 章 ↗</button></span></div>' +
       '<div class="wc-aux-actions"><button data-wc-action="speak" title="英文朗读">' + icon("volume-2") +
       ' <span>听英文</span></button><button data-wc-action="favorite" class="' + (favorite ? "saved" : "") +
       '" title="收藏或取消收藏">' + icon("bookmark") + '<span>' + (favorite ? "已收藏" : "收藏") +

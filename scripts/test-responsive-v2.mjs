@@ -69,10 +69,10 @@ const sandbox = { window, document, location, localStorage, navigator: {}, conso
 vm.runInNewContext(manualJS, sandbox, { filename: "manual.js" });
 vm.runInNewContext(siteJS, sandbox, { filename: "site.js" });
 const home = element("view").innerHTML;
-for (const expected of ["pc-home-hero", "pc-start-panel", "pc-start-progress", "data-go=\"words\"", "data-go=\"24\"", "data-go=\"25\"", "data-go=\"26\""]) {
+for (const expected of ["pc-home-hero", "pc-start-panel", "pc-start-progress", "data-go=\"words\"", "data-go=\"4\"", "data-go=\"8\"", "data-go=\"15\""]) {
   assert.ok(home.includes(expected), "Missing homepage section: " + expected);
 }
-assert.ok(home.includes("Changes 2 为什么清不掉"), "New chapter 27 homepage card missing");
+assert.ok(!/data-go="(?:18|19|2[0-7])"/.test(home), "Learning home must exclude practice chapters");
 assert.match(home, /<section class="hero">[\s\S]*<\/section><aside class="pc-start-panel"/,
   "Hero and quick-learning panel must be siblings in the desktop grid");
 const vocabSandbox = { window: {} };

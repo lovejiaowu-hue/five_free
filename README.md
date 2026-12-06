@@ -1,4 +1,4 @@
-# Five Free · 知识门户 V2.0
+# Five Free · 知识门户 V2.1
 
 **网站为主，兼顾已授权、已脱敏的通用经验发布。** 本 Public 仓库不是私有项目草稿区，不存储内部源码、在职资产、医疗数据、密钥或真实项目识别资料。
 
@@ -6,7 +6,7 @@
 **经验频道：** https://lovejiaowu-hue.github.io/five_free/#/experience
 **中文手册：** https://lovejiaowu-hue.github.io/five_free/#/home  
 **英语抽卡：** https://lovejiaowu-hue.github.io/five_free/#/words  
-**当前内容：** 27 章中文手册、210 张中英术语卡（7 类）；原有 PC/H5、术语内容、章节路由、SVG 资产和本机学习记录保留。经验频道独立展示获批内容。
+**当前内容：** 17 章基础手册、210 张中英术语卡（7 类）；经验频道收录 10 篇既有实战与治理内容及 3 篇获准发布的方法论；原有 PC/H5、术语内容、章节路由、SVG 资产和本机学习记录保留。经验频道独立展示获批内容。
 
 ## 仓库导航
 
@@ -16,7 +16,7 @@
 | [experience/](experience/) | 仅有权公开且已脱敏的成功/失败经验 |
 | [governance/PUBLICATION.md](governance/PUBLICATION.md) | 公开准入、网站二次授权和隐私要求 |
 | [governance/CASE_TEMPLATE.md](governance/CASE_TEMPLATE.md) | 匿名经验记录模板 |
-| [governance/site-publications.json](governance/site-publications.json) | 经单独授权的 Pages 案例白名单（默认空） |
+| [governance/site-publications.json](governance/site-publications.json) | 经单独授权的 Pages CASE/METHOD 白名单 |
 | [docs/archive/README_SITE_BEFORE_V1_2.md](docs/archive/README_SITE_BEFORE_V1_2.md) | 现有网站说明、版本记录归档 |
 
 ## 基础原则

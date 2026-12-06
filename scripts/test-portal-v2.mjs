@@ -11,12 +11,18 @@ for(const p of ["assets/js/manual.js","experience-index.js","assets/js/portal-v2
 assert.ok(el("view").innerHTML.includes("专业名词学习")&&el("view").innerHTML.includes("经验与实践"));
 assert.equal(el("fiveNavPortal")["aria-current"],"page");
 function route(h){location.hash=h;events.hashchange();return el("view").innerHTML}
-assert.match(route("#/experience"),/暂无已批准发布/);
+assert.match(route("#/experience"),/实战与治理/);
+const practice=route("#/experience/practice");assert.equal((practice.match(/href="#\/experience\/(?:18|19|2[0-7])"/g)||[]).length,10);
+assert.match(practice,/Changes 2/);assert.equal(el("fiveNavExperience")["aria-current"],"page");
+assert.match(route("#/experience/18"),/六套标准操作流程/);assert.equal(el("fiveNavExperience")["aria-current"],"page");
+assert.ok(!el("view").innerHTML.includes('data-go="17"'));
+assert.match(route("#/27"),/CRLF/);assert.match(el("view").innerHTML,/返回实战与治理/);assert.ok(!el("view").innerHTML.includes('data-go="home"'));
+assert.match(route("#/17"),/chapter-head/);assert.ok(!el("view").innerHTML.includes('data-go="18"'));
 window.FIVE_PUBLIC_EXPERIENCES=[{id:"METHOD-9999",title:"合成方法 <script>",category:"methods",date:"2026-12-06",summary:"测试"}];
 assert.match(route("#/experience/methods"),/METHOD-9999\.html/);
 assert.ok(!el("view").innerHTML.includes("<script>"));
 assert.ok(!route("#/experience/cases").includes("METHOD-9999.html"));
-assert.match(route("#/home"),/pc-home-hero/);
+assert.match(route("#/home"),/pc-home-hero/);assert.ok(!/data-go="(?:18|19|2[0-7])"/.test(el("view").innerHTML));assert.ok(!el("chapterNav").innerHTML.includes("实战与治理"));assert.equal(el("progressCount").textContent,"0 / 17");
 assert.match(route("#/1"),/chapter-head/);
 window.GithubFlashcards={mount(root){root.innerHTML="FLASHCARDS"}};
 assert.equal(route("#/words"),"FLASHCARDS");
