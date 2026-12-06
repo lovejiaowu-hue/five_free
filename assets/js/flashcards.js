@@ -120,9 +120,7 @@
   function header() {
     const s = stats();
     const percent = s.total ? Math.round(100 * s.mastered / s.total) : 0;
-    return '<div class="wc-breadcrumb"><button data-go="home">学习首页</button>' + icon("chevron-right") +
-      '<span>英语抽卡</span></div>' +
-      '<section class="wc-hero"><div class="wc-hero-body">' +
+    return '<section class="wc-hero"><div class="wc-hero-body">' +
       '<div class="wc-eyebrow"><span class="wc-eyebrow-dot"></span> GITHUB ENGLISH LAB · BILINGUAL FLASHCARDS</div>' +
       '<h1>每天抽几张，<span>看懂 GitHub 英文。</span></h1>' +
       '<p>专为产品经理准备的 GitHub 操作英语。翻卡学意思、听英文发音、结合实际场景记忆；不会的留下复习，掌握的随手标记。</p>' +

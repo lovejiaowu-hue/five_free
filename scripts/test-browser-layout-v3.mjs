@@ -119,7 +119,8 @@ try {
       assert.ok(data.studio&&data.studio.width>200,"Study workspace missing");
     }
 
-    if(practice||staticMethod){const result=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({crumb:!!document.querySelector(".five-crumb [aria-current=page]"),toc:!!document.querySelector(".five-reader-toc"),titles:document.querySelectorAll("h1").length})'});const value=JSON.parse(result.result.value);assert.ok(value.crumb&&value.toc&&value.titles===1,"Experience reading hierarchy missing");}
+    if(practice||staticMethod){const result=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({crumb:!!document.querySelector(".five-crumb"),returnLink:!!document.querySelector(".five-return-link"),toc:!!document.querySelector(".five-reader-toc"),titles:document.querySelectorAll("h1").length})'});const value=JSON.parse(result.result.value);assert.ok(value.returnLink&&!value.crumb&&value.toc&&value.titles===1,"Experience reading hierarchy missing");}
+    if(channel||route==="words"||route==="1"||practice||staticMethod){const navCheck=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({crumbs:document.querySelectorAll(".five-crumb,.wc-breadcrumb,.chapter-head .breadcrumbs").length})'});assert.equal(JSON.parse(navCheck.result.value).crumbs,0,"Redundant breadcrumb remains");}
     if(route==="1"){
       const result=await send("Runtime.evaluate",{returnByValue:true,
         expression:'(()=>{const w=document.querySelector(".reading-bilingual-wrap");const b=w&&w.querySelector("[data-table-mode=cards]");if(!b)return JSON.stringify({found:false});b.click();return JSON.stringify({found:true,card:w.classList.contains("reading-card-view"),copy:!!w.querySelector(".reading-copy-term")});})()'});
