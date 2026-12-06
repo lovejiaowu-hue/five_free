@@ -1,10 +1,12 @@
-# five_free · GitHub 中文学习与人机协作实践
+# Five Free · 知识门户 V2.0
 
 **网站为主，兼顾已授权、已脱敏的通用经验发布。** 本 Public 仓库不是私有项目草稿区，不存储内部源码、在职资产、医疗数据、密钥或真实项目识别资料。
 
-**网站：** https://lovejiaowu-hue.github.io/five_free/  
+**知识门户：** https://lovejiaowu-hue.github.io/five_free/
+**经验频道：** https://lovejiaowu-hue.github.io/five_free/#/experience
+**中文手册：** https://lovejiaowu-hue.github.io/five_free/#/home  
 **英语抽卡：** https://lovejiaowu-hue.github.io/five_free/#/words  
-**当前内容：** 27 章中文手册、210 张中英术语卡（7 类）；原有 PC/H5、SVG、CSS/JS 和学习记录不变。
+**当前内容：** 27 章中文手册、210 张中英术语卡（7 类）；原有 PC/H5、术语内容、章节路由、SVG 资产和本机学习记录保留。经验频道独立展示获批内容。
 
 ## 仓库导航
 
@@ -19,7 +21,7 @@
 
 ## 基础原则
 
-1. `index.html` 与 `assets/` 原位保留；网站 UI、视觉资产、Hash 路由、27 章手册、210 张词卡及 localStorage 不因治理迁移或修改。
+1. `index.html` 与 `assets/` 原位保留；门户与双频道共享品牌，原 #/home、#/words 和数字章节 Hash 路由、27 章手册、210 张词卡及 localStorage 保持兼容。
 2. **经验必须在公开仓库之外完成权属判断、授权、脱敏和人工审核后，才允许提交这里的任何分支或 PR**。未审核资料继续放在合规私有仓库或本地环境。
 3. 公开仓库收录经验，**不等于**授权其在 Pages 展示。只有在独立人工审查通过后，案例标记及 `site-publications.json` 双重放行，才可能生成网站案例页。
 4. 自动化检测仅辅助发现敏感线索，不能证明法律授权、医疗合规或彻底匿名。授权证据留在受控私有位置。
@@ -36,6 +38,7 @@ node scripts/test-experience-v3.mjs
 node scripts/build-pages.mjs
 node scripts/check-pages-bundle.mjs
 node scripts/test-site-governance-v1.mjs
+node scripts/test-portal-v2.mjs
 ```
 
 PC/H5 浏览器回归：`SITE_ROOT=dist node scripts/test-browser-layout-v3.mjs`（需要 Chrome）。构建产物 `dist/` 被 Git 忽略。仅文档经验变更可跳过耗时浏览器测试，网站代码/发布流程变化时强制执行。

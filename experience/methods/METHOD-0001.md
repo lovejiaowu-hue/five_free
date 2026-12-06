@@ -2,15 +2,15 @@
 case_id: METHOD-0001
 repository_review: approved
 redaction_review: approved
-website_review: not_requested
-reviewed_on: 2026-11-12
+website_review: approved
+reviewed_on: 2026-12-06
 ---
 
 # 三阶段 AI 协作研发：从反复迭代到一轮完整交付（V3.0）
 
 > **适用对象**：没有编程或运维经验、但希望通过 AI 编程工具持续交付软件的产品经理。
 > **性质**：通用协作方法总结，不包含实际项目的代码、机构、业务资料、运行日志、私有仓库或客户信息。
-> **公开范围**：仅收录于公开 GitHub 仓库，尚未申请网站展示。
+> **公开范围**：已获公开仓库及 Five Free 网站展示授权。
 
 ## 问题：为什么 AI 编程很容易越做越复杂？
 
@@ -77,4 +77,4 @@ reviewed_on: 2026-11-12
 
 本方法只保留已确认可公开的抽象流程，不公开任何可反查具体项目的名称、内部版本、仓库、组织、客户信息或生产配置。个人或机构授权证据如有需要，应保存在合规的非公开位置。
 
-**仓库收录不等于网站上线**：本方法的 `website_review` 为 `not_requested`，不加入 Pages 展示白名单；如需网站展示，必须另行完成审核。
+**仓库收录不等于网站上线**：2026-12-06 产品负责人另行批准本方法在 Five Free 网站展示；以 `website_review: approved` 和白名单双重门禁为准。

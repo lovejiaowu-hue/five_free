@@ -2,7 +2,7 @@
 case_id: METHOD-0003
 repository_review: approved
 redaction_review: approved
-website_review: not_requested
+website_review: approved
 reviewed_on: 2026-12-06
 ---
 
@@ -69,4 +69,4 @@ flowchart TD
 
 ## 七、审核说明
 
-本文为用户指定归档的通用方法，不含具体私有项目、内部源码、真实业务信息或未经证实的量化成效。本次仅公开 GitHub 仓库收录，未申请 Pages 网站展示。项目自身安全、合规、验收和发布规则优先。
+本文为用户指定归档的通用方法，不含具体私有项目、内部源码、真实业务信息或未经证实的量化成效。本次公开 GitHub 仓库收录；2026-12-06 产品负责人另行批准 Five Free 网站展示。项目自身安全、合规、验收和发布规则优先。

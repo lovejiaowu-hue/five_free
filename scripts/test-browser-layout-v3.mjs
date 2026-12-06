@@ -15,11 +15,15 @@ function browserBinary() {
   throw Error("Chrome/Chromium unavailable: mobile and PC browser checks NOT_RUN");
 }
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "five-guide-cdp-"));
-const chrome = spawn(browserBinary(), [
-  "--headless=new", "--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox",
+const binary=browserBinary();
+let chromeLog="",launchError=null;
+const chrome = spawn(binary, [
+  "--headless", "--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox", "--disable-setuid-sandbox", "--disable-extensions", "--disable-background-networking",
   "--no-first-run", "--remote-debugging-port=0", "--remote-allow-origins=*",
   "--user-data-dir=" + profile, "--allow-file-access-from-files", "about:blank"
-], {stdio:"ignore"});
+], {stdio:["ignore","ignore","pipe"]});
+chrome.stderr.on("data",b=>{chromeLog=(chromeLog+b.toString()).slice(-6000)});
+chrome.on("error",e=>{launchError=e});
 let ws = null, seq = 0;
 const pending = new Map();
 function send(method, params = {}) {
@@ -49,14 +53,15 @@ const measure = [
   "})()"
 ].join("");
 try {
-  let activePort = "";
-  for(let i=0;i<100;i++){
-    try {activePort=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8");break;}
-    catch(_) {await sleep(100);}
+  let port=0,tabs=[];
+  for(let i=0;i<150;i++){
+    if(launchError||chrome.exitCode!==null)break;
+    try {port=Number(fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").trim().split("\n")[0]);}catch(_){}
+    if(!port)port=Number(chromeLog.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1]||0);
+    if(port){try{tabs=await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(700)}).then(r=>r.json());if(tabs.some(t=>t.type==="page"))break}catch(_){}}
+    await sleep(200);
   }
-  assert.ok(activePort,"Chrome DevTools port not available");
-  const port=Number(activePort.trim().split("\n")[0]);
-  const tabs=await fetch("http://127.0.0.1:"+port+"/json/list").then(r=>r.json());
+  assert.ok(port&&tabs.some(t=>t.type==="page"),"Chrome DevTools startup failed; binary="+binary+" exit="+chrome.exitCode+" error="+(launchError||"none")+" stderr="+chromeLog);
   const tab=tabs.find(x=>x.type==="page");
   assert.ok(tab,"No Chrome page target");
   ws=new WebSocket(tab.webSocketDebuggerUrl);
@@ -75,7 +80,7 @@ try {
   await send("Page.enable");
   for(const [width,height,route] of [
     [1366,768,"26"],[1440,900,"1"],[1440,900,"words"],[1920,1080,"home"],
-    [390,844,"26"],[375,812,"words"]
+    [390,844,"26"],[375,812,"words"],[1440,900,"portal"],[390,844,"portal"],[1440,900,"experience"],[375,812,"experience"]
   ]) {
     await send("Emulation.setDeviceMetricsOverride", {
       width,height,deviceScaleFactor:1,mobile:width<=760,screenWidth:width,screenHeight:height
@@ -89,7 +94,12 @@ try {
     assert.equal(data.viewport,width,"Mobile/PC viewport emulation must match requested width");
     assert.ok(data.main&&data.main.width>200,"Main region not rendered");
     assert.ok(data.fullWidth-width<=3,"Horizontal overflow: "+JSON.stringify(data));
-    if(width>=761){
+    if(route==="portal"||route==="experience"){
+      assert.equal(data.sidebar.display,"none","Learning sidebar must not appear in independent channels");
+      const r=await send("Runtime.evaluate",{returnByValue:true,expression:'JSON.stringify({nav:!!document.querySelector(".five-global-nav"),heading:!!document.querySelector(".five-hero h1,.five-experience-head h1"),channels:document.querySelectorAll(".five-channel").length})'});
+      const v=JSON.parse(r.result.value);assert.ok(v.nav&&v.heading);if(route==="portal")assert.equal(v.channels,2);
+    }
+    if(width>=761&&route!=="portal"&&route!=="experience"){
       assert.equal(data.overlay.display,"none","Mobile overlay occupies desktop grid");
       assert.ok(data.sidebar.right<=data.main.x+2,"Sidebar overlaps main region");
       if(data.rail&&data.rail.display!=="none")

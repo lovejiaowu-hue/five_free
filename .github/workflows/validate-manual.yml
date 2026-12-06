@@ -51,6 +51,7 @@ jobs:
           node scripts/build-pages.mjs
           node scripts/check-pages-bundle.mjs
           node scripts/test-site-governance-v1.mjs
+          node scripts/test-portal-v2.mjs
       - name: Verify original flashcards and responsive behavior
         run: |
           node scripts/test-flashcards.mjs

@@ -1,4 +1,9 @@
 {
   "schema_version": 1,
-  "published_case_ids": []
+  "published_case_ids": [],
+  "published_method_ids": [
+    "METHOD-0001",
+    "METHOD-0002",
+    "METHOD-0003"
+  ]
 }

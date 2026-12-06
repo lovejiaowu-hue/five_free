@@ -7,6 +7,8 @@ on:
       - 'assets/**'
       - 'docs/GitHub_中文使用手册_2026-10.md'
       - 'experience/cases/**'
+      - 'experience/methods/**'
+      - 'experience-index.js'
       - 'governance/site-publications.json'
       - 'scripts/build-pages.mjs'
       - 'scripts/check-pages-bundle.mjs'
@@ -44,6 +46,7 @@ jobs:
           node scripts/build-pages.mjs
           node scripts/check-pages-bundle.mjs
           node scripts/test-site-governance-v1.mjs
+          node scripts/test-portal-v2.mjs
   deploy:
     needs: validate
     runs-on: ubuntu-latest

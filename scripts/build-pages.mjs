@@ -6,8 +6,10 @@ const fail=m=>{throw Error("Pages publication denied: "+m);};
 const manifest=JSON.parse(fs.readFileSync("governance/site-publications.json","utf8"));
 if(manifest.schema_version!==1 || !Array.isArray(manifest.published_case_ids))
  fail("Invalid site allowlist");
-const ids=manifest.published_case_ids;
-if(new Set(ids).size!==ids.length || ids.some(x=>!/^CASE-\d{4}$/.test(x)))
+const methods=manifest.published_method_ids??[];
+if(!Array.isArray(methods)||methods.some(x=>!/^METHOD-\d{4}$/.test(x)))fail("Invalid method allowlist");
+const ids=[...manifest.published_case_ids,...methods];
+if(new Set(ids).size!==ids.length || manifest.published_case_ids.some(x=>!/^CASE-\d{4}$/.test(x)))
  fail("Invalid or duplicate case id");
 function copy(src) {
  if(fs.lstatSync(src).isSymbolicLink() || !fs.statSync(src).isFile())fail("Non-file asset: "+src);
@@ -45,19 +47,34 @@ function reviewed(source,id) {
     fields.redaction_review!=="approved" || fields.website_review!=="approved" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(fields.reviewed_on||""))
   fail("Site approval not confirmed: "+id);
- return m[2];
+ if(fields.category&&!["methods","cases","tools"].includes(fields.category))fail("Invalid category: "+id);
+ return {body:m[2],date:fields.reviewed_on,category:fields.category||(id.startsWith("METHOD-")?"methods":"cases")};
 }
 const escape=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
  .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+function inline(s) {
+ return escape(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,target)=>{
+  const id=target.match(/^(CASE|METHOD)-\d{4}\.md$/);
+  if(id&&ids.includes(target.slice(0,-3)))return '<a href="'+target.slice(0,-3)+'.html">'+label+'</a>';
+  return label;
+ });
+}
 function paragraphs(body) {
- return body.replace(/\r/g,"").split("\n").map(line=>{
-  const h=line.match(/^(#{1,3})\s+(.+)$/);
-  if(h)return "<h"+h[1].length+">"+escape(h[2])+"</h"+h[1].length+">";
-  if(!line.trim())return "";
-  const li=line.match(/^[-*]\s+(.+)$/);
-  if(li)return "<p>• "+escape(li[1])+"</p>";
-  return "<p>"+escape(line)+"</p>";
- }).join("\n");
+ const lines=body.replace(/\r/g,"").split("\n"),out=[];
+ let i=0;
+ const fence=/^```/;
+ const cells=line=>line.trim().replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+ while(i<lines.length){
+  const line=lines[i].trim();
+  if(!line){i++;continue;}
+  if(fence.test(line)){const code=[];i++;while(i<lines.length&&!fence.test(lines[i].trim()))code.push(lines[i++]);if(i<lines.length)i++;out.push("<pre><code>"+escape(code.join("\n"))+"</code></pre>");continue;}
+  const h=line.match(/^(#{1,4})\s+(.+)$/);if(h){out.push("<h"+h[1].length+">"+inline(h[2])+"</h"+h[1].length+">");i++;continue;}
+  if(line.startsWith("|")&&i+1<lines.length&&/^\|\s*:?-{3,}/.test(lines[i+1].trim())){const columns=cells(line),rows=[];i+=2;while(i<lines.length&&lines[i].trim().startsWith("|"))rows.push(cells(lines[i++]));out.push('<div class="table-scroll"><table><thead><tr>'+columns.map(c=>"<th>"+inline(c)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+columns.map((c,j)=>"<td>"+inline(r[j]||"")+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>");continue;}
+  const list=line.match(/^([-*]|\d+[.)])\s+(.+)$/);if(list){const ordered=/^\d/.test(list[1]),rx=ordered?/^\d+[.)]\s+(.+)$/:/^[-*]\s+(.+)$/,items=[];while(i<lines.length){const item=lines[i].trim().match(rx);if(!item)break;items.push("<li>"+inline(item[1])+"</li>");i++;}const tag=ordered?"ol":"ul";out.push("<"+tag+">"+items.join("")+"</"+tag+">");continue;}
+  if(line.startsWith(">")){out.push("<blockquote>"+inline(line.replace(/^>\s*/,""))+"</blockquote>");i++;continue;}
+  out.push("<p>"+inline(line)+"</p>");i++;
+ }
+ return out.join("\n");
 }
 function html(id,body) {
  const heading=body.match(/^#\s+(.+)$/m);
@@ -66,26 +83,31 @@ function html(id,body) {
  '<meta name="viewport" content="width=device-width,initial-scale=1">' +
  '<title>'+escape(heading[1])+' · GitHub 中文学习</title>' +
  '<link rel="stylesheet" href="../assets/css/site.css">' +
- '<link rel="stylesheet" href="../assets/css/experience-v3.css">' +
+ '<link rel="stylesheet" href="../assets/css/experience-v3.css"><link rel="stylesheet" href="../assets/css/portal-v2.css">' +
  '<style>.public-case{max-width:830px;margin:0 auto;padding:26px 20px 70px}' +
  '.public-case header{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:14px}' +
  '.public-case article{font-size:18px;line-height:1.9;overflow-wrap:anywhere}' +
  '.public-case h1{font-size:29px}.public-case h2{font-size:23px;margin:30px 0 12px}' +
  '.public-case h3{font-size:20px}.public-case article p{margin:12px 0 18px}' +
- '</style></head><body><main class="public-case"><header><a href="../index.html">' +
- 'GitHub 中文学习中心</a><p>授权脱敏的匿名经验 · '+id+'</p></header><article>' +
+ '</style></head><body><script>try{if(localStorage.getItem("github-guide-theme")==="dark")document.body.classList.add("dark")}catch(e){}</script><main class="public-case five-detail"><header><nav class="five-detail-nav" aria-label="频道导航"><a href="../index.html#/portal">Five Free</a><a href="../index.html#/words">专业学习</a><a href="../index.html#/experience">返回经验频道</a></nav><a href="../index.html#/experience">' +
+ '经验与实践</a><p>授权脱敏的匿名经验 · '+id+'</p></header><article class="article">' +
  paragraphs(body)+'</article></main></body></html>\n';
 }
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
 copy("index.html");
 walk("assets");
+const index=[];
 for(const id of ids){
- const file="experience/cases/"+id+".md";
+ const file="experience/"+(id.startsWith("METHOD-")?"methods/":"cases/")+id+".md";
  if(!fs.existsSync(file))fail("Listed case file is missing: "+id);
- const body=reviewed(fs.readFileSync(file,"utf8"),id);
+ const {body,date,category}=reviewed(fs.readFileSync(file,"utf8"),id);
+ const title=body.match(/^#\s+(.+)$/m)?.[1];if(!title)fail("Missing title: "+id);
+ const summary=(body.match(/^>\s*(.+)$/m)?.[1]||"阅读完整经验").replace(/\*\*/g,"").slice(0,160);
+ index.push({id,title,date,category,summary});
  const output=path.join(dist,"experience",id+".html");
  fs.mkdirSync(path.dirname(output),{recursive:true});
  fs.writeFileSync(output,html(id,body),"utf8");
 }
+fs.writeFileSync(path.join(dist,"experience-index.js"),"window.FIVE_PUBLIC_EXPERIENCES="+JSON.stringify(index).replace(/</g,"\\u003c")+";\n","utf8");
 console.log("PASS: isolated Pages site bundle; "+ids.length+" approved experience page(s)");

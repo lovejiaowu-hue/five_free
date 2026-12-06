@@ -1,4 +1,4 @@
-# five_free 经验公开与 Pages 发布规范 V1.2
+# five_free 经验公开与 Pages 发布规范 V2.0
 
 ## 第一原则
 
@@ -18,10 +18,10 @@
 
 入库后 GitHub 上已公开可读，不等于可在网站推广。另行人工批准网站展示，并要求：
 1. 案例元数据 `website_review: approved`；
-2. `governance/site-publications.json` 的 `published_case_ids` 中有相同 CASE 编号；
+2. `governance/site-publications.json` 的 `published_case_ids` 或 `published_method_ids` 中有相同 CASE 或 METHOD 编号；
 3. PR 审核确认正文可公开展示，授权的真实依据留在私有环境。
 
-机器只检查两份标记相符，**无法证明真实授权**。不满足要求默认拒绝。空白名单表示无经验案例在 Pages 上线。
+机器只检查两份标记相符，**无法证明真实授权**。不满足要求默认拒绝。两个空白名单表示无经验内容在 Pages 上线。门户与经验频道只从构建生成的批准索引读取内容，不直接读取仓库 Markdown。
 
 ## 经验与方法文件
 
@@ -29,7 +29,7 @@
 
 ## 部署与回滚
 
-网站源码和 Hash 路由不迁移。构建只复制 `index.html`、允许的本地 CSS/JS/SVG 和批准的案例页到 `dist/`。CI 检查完整文件清单与原网站资源逐字节一致；网站源码/发布脚本改动跑 Chrome PC/H5 回归。
+V2.0 默认首页为知识门户，原学习首页、抽卡及数字章节 Hash 路由继续兼容。构建只复制 `index.html`、允许的本地 CSS/JS/SVG，并生成批准的 CASE/METHOD 详情和 `experience-index.js` 到 `dist/`。CI 检查完整文件清单与原网站资源逐字节一致；网站源码/发布脚本改动跑 Chrome PC/H5 回归。
 
 撤销 Pages 发布：将案例移出白名单并重新构建部署。**这不能清除公开仓库旧提交、PR、浏览器缓存和第三方副本**；发现泄露应走正式安全事件处置流程，不要擅自改写历史。
 
