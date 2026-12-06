@@ -6,7 +6,7 @@
 **经验频道：** https://lovejiaowu-hue.github.io/five_free/#/experience
 **中文手册：** https://lovejiaowu-hue.github.io/five_free/#/home  
 **英语抽卡：** https://lovejiaowu-hue.github.io/five_free/#/words  
-**当前内容：** 17 章基础手册、210 张中英术语卡（7 类）；经验频道收录 10 篇既有实战与治理内容及 3 篇获准发布的方法论；原有 PC/H5、术语内容、章节路由、SVG 资产和本机学习记录保留。经验频道独立展示获批内容。
+**当前内容：** 17 章基础手册、210 张中英术语卡（7 类）；经验频道收录 10 篇既有实战与治理内容、3 篇获准发布的方法论、3 篇实战复盘及 3 篇工具经验；原有 PC/H5、术语内容、章节路由、SVG 资产和本机学习记录保留。经验频道独立展示获批内容。
 
 ## 仓库导航
 
