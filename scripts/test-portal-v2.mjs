@@ -31,6 +31,7 @@ try{
  fs.writeFileSync(file,draft);
  pass("check-public-experience.mjs");pass("build-pages.mjs");pass("check-pages-bundle.mjs");
  assert.ok(!read("dist/experience-index.js").includes(id));assert.ok(!fs.existsSync("dist/experience/"+id+".html"));
+ for(const approved of config.published_method_ids??[]){assert.ok(read("dist/experience-index.js").includes(approved));assert.ok(fs.existsSync("dist/experience/"+approved+".html"));}
  fs.writeFileSync(manifestPath,JSON.stringify({...config,published_method_ids:[...(config.published_method_ids??[]),id]}));
  assert.notEqual(cmd("check-public-experience.mjs").status,0);assert.notEqual(cmd("build-pages.mjs").status,0);
  fs.writeFileSync(file,draft.replace("website_review: not_requested","website_review: approved"));

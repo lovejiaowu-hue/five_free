@@ -15,11 +15,15 @@ function browserBinary() {
   throw Error("Chrome/Chromium unavailable: mobile and PC browser checks NOT_RUN");
 }
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "five-guide-cdp-"));
-const chrome = spawn(browserBinary(), [
-  "--headless=new", "--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox",
+const binary=browserBinary();
+let chromeLog="",launchError=null;
+const chrome = spawn(binary, [
+  "--headless", "--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox", "--disable-setuid-sandbox", "--disable-extensions", "--disable-background-networking",
   "--no-first-run", "--remote-debugging-port=0", "--remote-allow-origins=*",
   "--user-data-dir=" + profile, "--allow-file-access-from-files", "about:blank"
-], {stdio:"ignore"});
+], {stdio:["ignore","ignore","pipe"]});
+chrome.stderr.on("data",b=>{chromeLog=(chromeLog+b.toString()).slice(-6000)});
+chrome.on("error",e=>{launchError=e});
 let ws = null, seq = 0;
 const pending = new Map();
 function send(method, params = {}) {
@@ -49,14 +53,15 @@ const measure = [
   "})()"
 ].join("");
 try {
-  let activePort = "";
-  for(let i=0;i<100;i++){
-    try {activePort=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8");break;}
-    catch(_) {await sleep(100);}
+  let port=0,tabs=[];
+  for(let i=0;i<150;i++){
+    if(launchError||chrome.exitCode!==null)break;
+    try {port=Number(fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").trim().split("\n")[0]);}catch(_){}
+    if(!port)port=Number(chromeLog.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1]||0);
+    if(port){try{tabs=await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(700)}).then(r=>r.json());if(tabs.some(t=>t.type==="page"))break}catch(_){}}
+    await sleep(200);
   }
-  assert.ok(activePort,"Chrome DevTools port not available");
-  const port=Number(activePort.trim().split("\n")[0]);
-  const tabs=await fetch("http://127.0.0.1:"+port+"/json/list").then(r=>r.json());
+  assert.ok(port&&tabs.some(t=>t.type==="page"),"Chrome DevTools startup failed; binary="+binary+" exit="+chrome.exitCode+" error="+(launchError||"none")+" stderr="+chromeLog);
   const tab=tabs.find(x=>x.type==="page");
   assert.ok(tab,"No Chrome page target");
   ws=new WebSocket(tab.webSocketDebuggerUrl);
