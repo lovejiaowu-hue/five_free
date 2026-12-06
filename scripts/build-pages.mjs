@@ -76,22 +76,11 @@ function paragraphs(body) {
  }
  return out.join("\n");
 }
-function html(id,body) {
- const heading=body.match(/^#\s+(.+)$/m);
- if(!heading)fail("Case has no title: "+id);
- return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
- '<meta name="viewport" content="width=device-width,initial-scale=1">' +
- '<title>'+escape(heading[1])+' · GitHub 中文学习</title>' +
- '<link rel="stylesheet" href="../assets/css/site.css">' +
- '<link rel="stylesheet" href="../assets/css/experience-v3.css"><link rel="stylesheet" href="../assets/css/portal-v2.css">' +
- '<style>.public-case{max-width:830px;margin:0 auto;padding:26px 20px 70px}' +
- '.public-case header{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:14px}' +
- '.public-case article{font-size:18px;line-height:1.9;overflow-wrap:anywhere}' +
- '.public-case h1{font-size:29px}.public-case h2{font-size:23px;margin:30px 0 12px}' +
- '.public-case h3{font-size:20px}.public-case article p{margin:12px 0 18px}' +
- '</style></head><body><script>try{if(localStorage.getItem("github-guide-theme")==="dark")document.body.classList.add("dark")}catch(e){}</script><main class="public-case five-detail"><header><nav class="five-detail-nav" aria-label="频道导航"><a href="../index.html#/portal">Five Free</a><a href="../index.html#/words">专业学习</a><a href="../index.html#/experience">返回经验频道</a></nav><a href="../index.html#/experience">' +
- '经验与实践</a><p>授权脱敏的匿名经验 · '+id+'</p></header><article class="article">' +
- paragraphs(body)+'</article></main></body></html>\n';
+function html(id,body,date,category) {
+ const heading=body.match(/^#\s+(.+)$/m);if(!heading)fail("Case has no title: "+id);
+ const title=escape(heading[1]),label={methods:"方法论",cases:"实战复盘",tools:"工具经验"}[category];
+ const crumb='<nav class="five-crumb" aria-label="面包屑导航"><ol><li><a href="../index.html#/portal"><img src="../assets/icons/lucide/layout-dashboard.svg" alt="">首页</a></li><li><img src="../assets/icons/lucide/chevron-right.svg" alt=""><a href="../index.html#/experience">经验频道</a></li><li><img src="../assets/icons/lucide/chevron-right.svg" alt=""><a href="../index.html#/experience/'+category+'">'+label+'</a></li><li><img src="../assets/icons/lucide/chevron-right.svg" alt=""><span aria-current="page">'+title+'</span></li></ol></nav>';
+ return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Five Free</title><link rel="icon" href="../assets/icons/lucide/book-open.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/experience-v3.css"><link rel="stylesheet" href="../assets/css/portal-v2.css"></head><body class="five-static-reader"><script>try{if(localStorage.getItem("github-guide-theme")==="dark")document.body.classList.add("dark")}catch(e){}</script><header class="five-reading-top"><a class="five-reading-brand" href="../index.html#/portal"><span><img src="../assets/icons/lucide/book-open.svg" alt=""></span>Five <b>Free</b></a><nav aria-label="频道导航"><a href="../index.html#/portal">首页</a><a href="../index.html#/words">专业学习</a><a aria-current="page" href="../index.html#/experience">经验频道</a></nav></header><main class="five-detail five-editorial-page" id="main" data-experience-reader="method">'+crumb+'<header class="five-article-header"><div class="chapter-label">EXPERIENCE / '+escape(id)+' · '+label+'</div><h1>'+title+'</h1><p class="chapter-sub">授权脱敏的通用经验 · 审核日期 '+escape(date)+'</p><div class="five-detail-actions"><a href="../index.html#/experience/'+category+'">返回'+label+' →</a><a href="../index.html#/experience">全部经验</a></div></header><article class="article">'+paragraphs(body.replace(/^#\s+.+$/m,""))+'</article><footer class="five-reader-end"><span>FIVE FREE / 知识与实践</span><a href="../index.html#/experience/'+category+'">返回'+label+' →</a></footer></main><script src="../assets/js/reading-v3.js"></script><script>window.GithubReadingExperience.mount(document.getElementById("main"));</script></body></html>\n';
 }
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
@@ -107,7 +96,7 @@ for(const id of ids){
  index.push({id,title,date,category,summary});
  const output=path.join(dist,"experience",id+".html");
  fs.mkdirSync(path.dirname(output),{recursive:true});
- fs.writeFileSync(output,html(id,body),"utf8");
+ fs.writeFileSync(output,html(id,body,date,category),"utf8");
 }
 fs.writeFileSync(path.join(dist,"experience-index.js"),"window.FIVE_PUBLIC_EXPERIENCES="+JSON.stringify(index).replace(/</g,"\\u003c")+";\n","utf8");
 console.log("PASS: isolated Pages site bundle; "+ids.length+" approved experience page(s)");
