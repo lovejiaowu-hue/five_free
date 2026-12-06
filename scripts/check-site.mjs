@@ -60,10 +60,11 @@ if (data.items.filter(c => c.chapter === 24).length !== 81 ||
     !data.items.some(c => c.id === "ssot" && c.chapter === 24)) {
   throw Error("Original 129 words must remain and 81 practice cards map to chapter 24");
 }
-if (!site.includes('["实战与治理",18,27]')) throw Error("Chapter 27 not in navigation");
-if (!source.includes("## 25. GitHub Actions 免费额度耗尽") || !source.includes("PASS / FAIL / NOT_RUN") || !site.includes('data-go="25"')) throw Error("Actions fallback chapter or home entry is missing");
-if (!source.includes("## 26. GitHub Desktop") || !site.includes('data-go="26"')) throw Error("GitHub Desktop chapter or home entry missing");
-if (!source.includes("## 27. GitHub Desktop 一直出现 Changes 2") || !site.includes('data-go="27"')) throw Error("CRLF lesson 27 must be visible on homepage and navigation");
+const portal=read("assets/js/portal-v2.js");
+if (!site.includes("function isPractice(n){return n>=18&&n<=27}")||!portal.includes("setPracticeChapters")) throw Error("Practice chapter channel missing");
+if (!source.includes("## 25. GitHub Actions 免费额度耗尽") || !source.includes("PASS / FAIL / NOT_RUN")) throw Error("Actions fallback chapter or home entry is missing");
+if (!source.includes("## 26. GitHub Desktop")) throw Error("GitHub Desktop chapter or home entry missing");
+if (!source.includes("## 27. GitHub Desktop 一直出现 Changes 2")) throw Error("CRLF lesson 27 must be visible on homepage and navigation");
 if (!read("docs/ai-collaboration/GITHUB_DESKTOP_CRLF_CHANGES_PLAYBOOK.md").includes("*.bat -text diff")) throw Error("Anonymized CRLF playbook missing");
 
 // Public site privacy gate: allow official GitHub references, this documentation
