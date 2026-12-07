@@ -39,12 +39,16 @@ jobs:
           node --check assets/js/flashcards.js
           node --check assets/js/site.js
           node --check assets/js/reading-v3.js
+          node --check assets/js/pwa.js
+          node --check service-worker.js
+          node --check scripts/test-pwa-v2.mjs
           node --check scripts/build-pages.mjs
           node --check scripts/check-pages-bundle.mjs
           node --check scripts/check-public-experience.mjs
       - name: Validate public content and experience privacy
         run: |
           node scripts/check-site.mjs
+          node scripts/test-pwa-v2.mjs
           node scripts/check-public-experience.mjs
       - name: Build approved bundle, verify no original visual file changes
         run: |

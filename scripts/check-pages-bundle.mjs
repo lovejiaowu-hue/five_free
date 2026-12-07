@@ -9,7 +9,7 @@ const collect=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
 assert.ok(fs.existsSync("dist/index.html"),"Pages bundle missing: run build-pages first");
 const m=JSON.parse(fs.readFileSync("governance/site-publications.json","utf8"));
 const ids=[...m.published_case_ids,...(m.published_method_ids??[])];
-const expected=["index.html","experience-index.js",...collect("assets"),
+const expected=["index.html","manifest.webmanifest","service-worker.js","experience-index.js",...collect("assets"),
  ...ids.map(id=>"experience/"+id+".html")].sort();
 const actual=collect("dist").map(file=>file.slice("dist/".length)).sort();
 assert.deepEqual(actual,expected,"Pages artifact file list differs from explicit allowlist");
