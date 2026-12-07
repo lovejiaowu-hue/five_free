@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7f6">
+<meta name="theme-color" content="#123b43">
 <meta name="description" content="GitHub 中文使用手册：面向零编程基础产品经理、站长与 AI 协作开发者。中英对照、AI Agent 协作、CI/CD 自动化、版本发布与实战操作。">
 <title>Five Free · 知识门户</title>
-<link rel="icon" href="./assets/icons/lucide/book-open.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/icons/pwa/pwa-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/icons/pwa/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Five Free">
 <link rel="stylesheet" href="./assets/css/site.css">
 <link rel="stylesheet" href="./assets/css/flashcards.css">
 <link rel="stylesheet" href="./assets/css/responsive-v2.css">
 <link rel="stylesheet" href="./assets/css/experience-v3.css">
 <link rel="stylesheet" href="./assets/css/portal-v2.css">
+<link rel="stylesheet" href="./assets/css/pwa-v2.css">
 </head>
 <body>
 <div id="app">
@@ -21,6 +28,7 @@
     <span class="top-divider"></span><span class="top-caption">AI 时代的个人成长与产品工程知识库</span>
     <div class="top-actions"><button class="search-trigger" id="openSearch" aria-label="搜索手册"><img src="./assets/icons/lucide/search.svg" alt=""><span>搜索菜单、术语和操作…</span><kbd>Ctrl K</kbd></button>
     <button class="icon-btn" id="toggleTheme" aria-label="切换深浅主题" title="切换主题"><img src="./assets/icons/lucide/moon.svg" alt=""></button>
+    <button class="install-app-button" id="installApp" type="button" aria-label="安装 Five Free 到桌面"><img src="./assets/icons/lucide/rocket.svg" alt=""><span>安装应用</span></button>
     <a class="github-link" href="https://github.com/lovejiaowu-hue/five_free" target="_blank" rel="noopener"><img src="./assets/icons/lucide/code.svg" alt=""><span>GitHub 仓库</span><img class="tiny-icon" src="./assets/icons/lucide/arrow-up-right.svg" alt=""></a></div>
   </header>
   <div class="shell">
@@ -35,6 +43,27 @@
   </div>
 </div>
 <div class="dialog-backdrop hidden" id="searchBackdrop" role="presentation"><section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle"><div class="search-input-wrap"><img src="./assets/icons/lucide/search.svg" alt=""><h2 class="sr-only" id="searchTitle">搜索手册</h2><input id="searchInput" autocomplete="off" spellcheck="false" placeholder="搜索 GitHub 菜单、中文含义或操作指南"><button id="closeSearch" aria-label="关闭搜索">ESC</button></div><div class="search-results" id="searchResults"></div><div class="dialog-foot"><span>支持中英文模糊匹配</span><span>Enter 打开 · Esc 关闭</span></div></section></div>
+<div class="pwa-install-backdrop hidden" id="pwaInstallBackdrop" role="presentation" aria-hidden="true">
+  <section class="pwa-install-dialog" role="dialog" aria-modal="true" aria-labelledby="pwaInstallTitle" aria-describedby="pwaInstallDescription">
+    <div class="pwa-dialog-hero">
+      <button class="pwa-dialog-close" id="pwaInstallClose" type="button" aria-label="关闭安装说明">×</button>
+      <div class="pwa-dialog-app-icon"><img src="./assets/icons/pwa/pwa-192.png" alt="Five Free 应用图标"></div>
+      <span class="pwa-dialog-eyebrow">FIVE FREE / INSTALL</span>
+      <h2 id="pwaInstallTitle">把 Five Free 放到桌面</h2>
+      <p id="pwaInstallDescription">像独立应用一样打开学习频道。</p>
+      <div class="pwa-dialog-tags"><span>桌面快捷入口</span><span>独立窗口</span><span>核心内容离线可用</span></div>
+    </div>
+    <div class="pwa-dialog-content">
+      <h3>按设备完成添加</h3>
+      <div id="pwaInstallSteps"></div>
+      <p class="pwa-dialog-note">首次联网成功打开后，首页、手册与词汇学习等核心资源可离线使用。</p>
+      <div class="pwa-dialog-actions">
+        <button class="pwa-install-now" id="pwaInstallNow" type="button" hidden>立即安装</button>
+        <button class="pwa-dialog-done" id="pwaInstallDone" type="button">知道了</button>
+      </div>
+    </div>
+  </section>
+</div>
 <script src="./assets/js/manual.js"></script>
 <script src="./assets/js/vocabulary.js"></script>
 <script src="./assets/js/flashcards.js"></script>
@@ -42,4 +71,5 @@
 <script src="./experience-index.js"></script>
 <script src="./assets/js/portal-v2.js"></script>
 <script src="./assets/js/site.js"></script>
+<script src="./assets/js/pwa.js"></script>
 </body></html>

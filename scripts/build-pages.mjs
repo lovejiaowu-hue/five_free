@@ -21,14 +21,15 @@ function walk(dir) {
   const file=dir+"/"+entry.name;
   if(entry.isSymbolicLink())fail("Asset symlink forbidden: "+file);
   if(entry.isDirectory()){
-   if(!["assets/css","assets/js","assets/icons","assets/icons/lucide"].includes(file))
+   if(!["assets/css","assets/js","assets/icons","assets/icons/lucide","assets/icons/pwa"].includes(file))
     fail("Unknown asset directory: "+file);
    walk(file);
   } else if(entry.isFile()){
    const ok=/^assets\/css\/[\w-]+\.css$/.test(file) ||
     /^assets\/js\/[\w-]+\.js$/.test(file) ||
     /^assets\/icons\/lucide\/[\w-]+\.svg$/.test(file) ||
-    file==="assets/icons/lucide/LICENSE";
+    file==="assets/icons/lucide/LICENSE" ||
+    (file.startsWith("assets/icons/pwa/") && /\.(png|svg)$/.test(file));
    if(!ok)fail("Unapproved asset: "+file);
    copy(file);
   } else fail("Unsupported asset: "+file);
@@ -85,6 +86,8 @@ function html(id,body,date,category) {
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
 copy("index.html");
+copy("manifest.webmanifest");
+copy("service-worker.js");
 walk("assets");
 const index=[];
 for(const id of ids){
