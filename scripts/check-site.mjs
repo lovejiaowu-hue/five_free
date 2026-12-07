@@ -19,7 +19,7 @@ for (const p of [
   "assets/css/site.css", "assets/css/flashcards.css", "assets/js/site.js",
   "assets/js/manual.js", "assets/js/vocabulary.js", "assets/js/flashcards.js",
   "assets/icons/lucide/LICENSE", "assets/css/pwa-v2.css", "assets/js/pwa.js",
-  "manifest.webmanifest", "service-worker.js", "assets/icons/pwa/pwa-192.png", "assets/icons/pwa/pwa-512.png"
+  "manifest.webmanifest", "service-worker.js", "assets/icons/pwa/pwa-192.png", "assets/icons/pwa/pwa-512.png", "assets/icons/pwa/apple-touch-icon.png"
 ]) if (!fs.existsSync(p)) throw Error("Missing " + p);
 for (const required of ["assets/css/flashcards.css", "assets/js/vocabulary.js", "assets/js/flashcards.js", 'id="wordNavButton"']) {
   if (!html.includes(required)) throw Error("index.html missing " + required);

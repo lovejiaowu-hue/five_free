@@ -25,7 +25,7 @@
 ## 验收标准
 
 1. manifest.webmanifest 可正常读取，启动路径和 scope 均限定在 /five_free/ 项目目录。
-2. 浏览器识别 192×192 与 512×512 PNG 图标；iOS 可读取 Apple Touch Icon。
+2. 浏览器识别 192×192 与 512×512 PNG 图标；iOS 使用独立 180×180 Apple Touch Icon。
 3. Windows / macOS / Android 出现浏览器原生安装入口；iOS 可按指引添加到主屏幕。
 4. 安装后以独立窗口启动，图标与名称显示为 Five Free。
 5. 首次联网加载后，断网仍可重新打开首页、GitHub 手册和 210 张词汇卡；已访问过的文章可从缓存打开。

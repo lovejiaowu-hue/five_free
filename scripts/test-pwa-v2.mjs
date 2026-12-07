@@ -4,9 +4,13 @@ import vm from "node:vm";
 const read=(path)=>fs.readFileSync(path,"utf8");
 const html=read("index.html"),manifest=JSON.parse(read("manifest.webmanifest")),sw=read("service-worker.js"),runtime=read("assets/js/pwa.js"),css=read("assets/css/pwa-v2.css");
 assert.equal(manifest.name,"Five Free · 知识门户");assert.equal(manifest.start_url,"./#/portal");assert.equal(manifest.scope,"./");assert.equal(manifest.display,"standalone");
-assert.ok(manifest.display_override.includes("standalone"));assert.ok(manifest.icons.some((x)=>x.sizes==="192x192"&&x.purpose==="any"));assert.ok(manifest.icons.some((x)=>x.sizes==="512x512"&&x.purpose.includes("maskable")));
+assert.ok(manifest.display_override.includes("standalone"));
+const appleIcon=fs.readFileSync("assets/icons/pwa/apple-touch-icon.png");
+assert.equal(appleIcon.readUInt32BE(0),0x89504e47,"Apple Touch Icon PNG signature");
+assert.equal(appleIcon.readUInt32BE(16),180,"Apple Touch Icon width");
+assert.equal(appleIcon.readUInt32BE(20),180,"Apple Touch Icon height");assert.ok(manifest.icons.some((x)=>x.sizes==="192x192"&&x.purpose==="any"));assert.ok(manifest.icons.some((x)=>x.sizes==="512x512"&&x.purpose.includes("maskable")));
 for(const icon of manifest.icons){const file="assets/icons/pwa/"+icon.src.split("/").pop(),bytes=fs.readFileSync(file);assert.equal(bytes.readUInt32BE(0),0x89504e47,file+" PNG signature");assert.equal(bytes.readUInt32BE(16),Number(icon.sizes.split("x")[0]),file+" width");assert.equal(bytes.readUInt32BE(20),Number(icon.sizes.split("x")[1]),file+" height");}
-for(const required of ['rel="manifest" href="./manifest.webmanifest"','rel="apple-touch-icon" href="./assets/icons/pwa/pwa-192.png"','id="installApp"','id="pwaInstallBackdrop"','href="./assets/css/pwa-v2.css"','src="./assets/js/pwa.js"'])assert.ok(html.includes(required),"index missing "+required);
+for(const required of ['rel="manifest" href="./manifest.webmanifest"','rel="apple-touch-icon" href="./assets/icons/pwa/apple-touch-icon.png"','id="installApp"','id="pwaInstallBackdrop"','href="./assets/css/pwa-v2.css"','src="./assets/js/pwa.js"'])assert.ok(html.includes(required),"index missing "+required);
 assert.ok(runtime.includes('navigator.serviceWorker.register("./service-worker.js"'));assert.ok(runtime.includes("beforeinstallprompt"));assert.ok(runtime.includes("appinstalled"));assert.ok(runtime.includes("navigator.standalone"));assert.ok(runtime.includes("添加到主屏幕"));assert.ok(runtime.includes("安装此网站为应用"));assert.ok(runtime.includes("controllerchange"));
 assert.ok(css.includes(".pwa-install-dialog"));assert.ok(css.includes(".install-app-button"));assert.ok(sw.includes("cache.addAll"));assert.ok(sw.includes("self.skipWaiting"));assert.ok(sw.includes("self.clients.claim"));assert.ok(sw.includes('request.mode==="navigate"'));assert.ok(sw.includes('request.method!=="GET"'));assert.ok(sw.includes("five-free-pwa-v2.0.0"));assert.ok(!sw.includes("https://"),"SW shell uses relative URLs");
 const handlers={},stored=new Map(),deleted=[],shellUrls=[];
