@@ -52,3 +52,13 @@ body.dark .install-app-button{background:linear-gradient(135deg,#214a4b,#20383f)
   .shell{padding-top:calc(76px + env(safe-area-inset-top))}
   .sidebar{top:calc(76px + env(safe-area-inset-top));height:calc(100dvh - 76px - env(safe-area-inset-top))}
 }
+@media(max-width:760px){.pwa-install-backdrop{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(max-width:390px){
+  .topbar{padding-left:9px;padding-right:9px;gap:6px}
+  .top-actions{gap:4px}
+  .brand-mark{width:31px;height:31px}
+  .brand-title{font-size:12px}
+  .top-actions .icon-btn,.top-actions .search-trigger,.top-actions .install-app-button,.top-actions .github-link{width:32px;min-width:32px;height:32px;min-height:32px}
+  .top-actions .github-link{padding:0;justify-content:center}
+}
+@media(max-width:340px){.top-actions .github-link{display:none}}
