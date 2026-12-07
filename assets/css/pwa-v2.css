@@ -32,3 +32,23 @@ body.dark .install-app-button{background:linear-gradient(135deg,#214a4b,#20383f)
 .five-channel:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(22,65,67,.09)}
 @media(max-width:760px){.install-app-button{width:35px;min-width:35px;height:35px;min-height:35px;padding:0;border-radius:9px}.install-app-button span{display:none}.install-app-button img{width:17px;height:17px}.pwa-install-backdrop{padding:10px;align-items:end}.pwa-install-dialog{max-height:92vh;border-radius:19px 19px 14px 14px}.pwa-dialog-hero{padding:22px 21px 20px}.pwa-dialog-hero h2{font-size:22px}.pwa-dialog-content{padding:18px 18px 20px}.pwa-step-list{gap:8px}.pwa-step-list li{min-height:40px;padding:7px 9px}.pwa-step-copy{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.pwa-install-dialog,.pwa-toast,.install-app-button,.five-global-nav a,.five-channel,.learn-card,.stat,.journey{animation:none!important;transition:none!important}}
+
+/* Installed mobile/tablet shells must respect the device status and home-indicator areas. */
+@media(display-mode:standalone){body{min-height:100dvh}}
+@media(display-mode:standalone) and (max-width:760px){
+  .topbar{height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  .shell{padding-top:calc(62px + env(safe-area-inset-top))}
+  .sidebar{top:calc(62px + env(safe-area-inset-top));height:calc(100dvh - 62px - env(safe-area-inset-top))}
+  .mobile-scrim{top:calc(62px + env(safe-area-inset-top))}
+  .site-footer{padding-bottom:calc(17px + env(safe-area-inset-bottom))}
+}
+@media(display-mode:standalone) and (min-width:761px){
+  .topbar{height:calc(72px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  .shell{padding-top:calc(72px + env(safe-area-inset-top))}
+  .sidebar{top:calc(72px + env(safe-area-inset-top));height:calc(100dvh - 72px - env(safe-area-inset-top))}
+}
+@media(display-mode:standalone) and (min-width:1200px){
+  .topbar{height:calc(76px + env(safe-area-inset-top))}
+  .shell{padding-top:calc(76px + env(safe-area-inset-top))}
+  .sidebar{top:calc(76px + env(safe-area-inset-top));height:calc(100dvh - 76px - env(safe-area-inset-top))}
+}
