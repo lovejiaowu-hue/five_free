@@ -17,3 +17,4 @@
 - [CASE-0004 · ChatGPT：从产品讨论工具到受限环境研发执行工具](CASE-0004.md)
 - [CASE-0005 · Codex 与 ChatGPT 协作：什么时候切换到本地 Coding Agent](CASE-0005.md)
 - [CASE-0006 · GitHub Desktop：产品经理只做同步与验收，开发交给 Agent](CASE-0006.md)
+- [CASE-0008 · 零代码产品经理必备的 Python 技术基础：从 FastAPI 到真实工程交付](CASE-0008.md)
