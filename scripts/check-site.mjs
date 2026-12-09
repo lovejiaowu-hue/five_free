@@ -36,8 +36,8 @@ if (!html.includes('rel="manifest" href="./manifest.webmanifest"') || !html.incl
 const sandbox = { window: {} };
 vm.runInNewContext(vocab, sandbox);
 const data = sandbox.window.GITHUB_VOCABULARY;
-if (!data || data.groups.length !== 7 || data.items.length !== 210)
-  throw Error("Expected 7 categories and 210 flashcards");
+if (!data || data.groups.length !== 7 || data.items.length !== 215)
+  throw Error("Expected 7 categories and 215 flashcards");
 const unique = new Set();
 for (const c of data.items) {
   if (!c.id || unique.has(c.id)) throw Error("Duplicate/missing word ID: " + c.id);
@@ -62,10 +62,10 @@ for (const n of names) {
   if (!fs.existsSync(p)) throw Error("Missing icon: " + p);
   if (!read(p).includes("<svg")) throw Error("Invalid SVG: " + p);
 }
-if (data.items.filter(c => c.chapter === 24).length !== 81 ||
+if (data.items.filter(c => c.chapter === 24).length !== 86 ||
     !data.items.some(c => c.id === "ci" && c.chapter !== 24) ||
     !data.items.some(c => c.id === "ssot" && c.chapter === 24)) {
-  throw Error("Original 129 words must remain and 81 practice cards map to chapter 24");
+  throw Error("Original 129 words must remain and 86 practice and extension cards map to chapter 24");
 }
 const portal=read("assets/js/portal-v2.js");
 if (!site.includes("function isPractice(n){return n>=18&&n<=27}")||!portal.includes("setPracticeChapters")) throw Error("Practice chapter channel missing");
@@ -106,4 +106,4 @@ if (!source.includes("合成") && !source.includes("虚构")) {
   throw Error("Handbook needs an explicit synthetic case-study disclaimer");
 }
 
-console.log("PASS: 27 chapters, 210 flashcards, 7 categories, source sync and " + names.size + " verified icons / public-example policy");
+console.log("PASS: 27 chapters, 215 flashcards, 7 categories, source sync and " + names.size + " verified icons / public-example policy");
