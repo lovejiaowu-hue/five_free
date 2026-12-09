@@ -1,7 +1,7 @@
-/* GitHub 产品经理英语抽卡：2026-10 原 129 术语完整保留，2026-11 新增匿名化 AI 工程实践。 */
+/* 保留原 210 张术语卡，新增 4 张 GenUI 与产品设计术语。 */
 window.GITHUB_VOCABULARY = {
-  "version": "2026-11-10",
-  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）",
+  "version": "2026-12-09",
+  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；2026-12 补充生成式界面与产品设计术语",
   "groups": [
     {
       "id": "navigation",
@@ -2150,6 +2150,46 @@ window.GITHUB_VOCABULARY = {
       "zh": "数据来源链",
       "note": "区分真实资料、转录内容和用户描述，不把未经核验的来源写成已验证事实",
       "example": "Preserve source provenance：数据来源必须可追溯",
+      "chapter": 24,
+      "level": 2,
+      "category": "agent"
+    },
+    {
+      "id": "generative-ui",
+      "en": "Generative UI (GenUI)",
+      "zh": "生成式用户界面",
+      "note": "AI 根据用户意图与上下文动态生成或组合界面的技术与交互范式；既可内联，也可呈现为独立界面，并不专指产品原型。",
+      "example": "Use Generative UI to present an interactive result：根据用户意图生成可交互结果",
+      "chapter": 24,
+      "level": 1,
+      "category": "agent"
+    },
+    {
+      "id": "inline-generative-ui",
+      "en": "Inline Generative UI",
+      "zh": "内联式生成界面",
+      "note": "在对话流中直接呈现 AI 动态生成或组合的界面，如表单、图表、计算器与原型；是 GenUI 的一种呈现形式。",
+      "example": "Render an inline Generative UI in the conversation：在对话中直接呈现生成式界面",
+      "chapter": 24,
+      "level": 2,
+      "category": "agent"
+    },
+    {
+      "id": "inline-interactive-prototype",
+      "en": "Inline Interactive Prototype (IIP)",
+      "zh": "内联式交互原型",
+      "note": "直接在对话中呈现、可操作的产品设计原型，用于需求沟通、交互验证与快速决策，不限定保真度。IIP 为本站建议的协作简称，并非行业统一标准；原型也可由非 AI 方式制作。",
+      "example": "Create an inline interactive prototype before coding：编码前在对话中验证产品交互",
+      "chapter": 24,
+      "level": 1,
+      "category": "agent"
+    },
+    {
+      "id": "inline-interactive-wireframe",
+      "en": "Inline Interactive Wireframe",
+      "zh": "内联式交互线框图",
+      "note": "直接在对话中呈现的低保真可交互设计稿，重点验证信息架构、布局及交互流程，是内联式交互原型的一种形式。",
+      "example": "Use an inline interactive wireframe to validate navigation：用内联低保真线框图验证导航",
       "chapter": 24,
       "level": 2,
       "category": "agent"
