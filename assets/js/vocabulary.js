@@ -1,4 +1,4 @@
-/* 保留原 210 张术语卡，新增 4 张 GenUI 与产品设计术语。 */
+/* 保留原 210 张术语卡，新增 5 张 GenUI 与产品设计术语。 */
 window.GITHUB_VOCABULARY = {
   "version": "2026-12-09",
   "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；2026-12 补充生成式界面与产品设计术语",
@@ -2172,6 +2172,16 @@ window.GITHUB_VOCABULARY = {
       "example": "Render an inline Generative UI in the conversation：在对话中直接呈现生成式界面",
       "chapter": 24,
       "level": 2,
+      "category": "agent"
+    },
+    {
+      "id": "inline-interactive-ui",
+      "en": "Inline Interactive UI",
+      "zh": "内联式交互界面",
+      "note": "直接嵌入对话流或当前内容区域的可操作界面，支持点击、选择、输入及状态变化。描述界面的呈现与交互形式，不限定是否由 AI 生成，也不专指设计原型。与 Inline Generative UI 的区别在于后者强调 AI 动态生成。",
+      "example": "Present an inline interactive UI instead of opening a new page：直接在当前对话中呈现可交互界面，而非跳转独立页面",
+      "chapter": 24,
+      "level": 1,
       "category": "agent"
     },
     {
