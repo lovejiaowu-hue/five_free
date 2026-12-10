@@ -1,8 +1,15 @@
-/* 保留原 210 张术语卡，新增 5 张 GenUI 与产品设计术语。 */
+/* 保留原有术语 ID 与学习记录；独立 AI 界面与产品设计专题。 */
 window.GITHUB_VOCABULARY = {
-  "version": "2026-12-09",
-  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；2026-12 补充生成式界面与产品设计术语",
+  "version": "2026-12-10",
+  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；AI 界面与产品设计专题 METHOD-0004",
   "groups": [
+    {
+      "id": "ai-ui-design",
+      "name": "AI 界面与产品设计",
+      "en": "AI UI & PRODUCT DESIGN",
+      "description": "GenUI、智能界面、内联交互与产品原型专题",
+      "icon": "layout-dashboard"
+    },
     {
       "id": "navigation",
       "name": "导航与仓库",
@@ -2162,17 +2169,17 @@ window.GITHUB_VOCABULARY = {
       "example": "Use Generative UI to present an interactive result：根据用户意图生成可交互结果",
       "chapter": 24,
       "level": 1,
-      "category": "agent"
+      "category": "ai-ui-design"
     },
     {
       "id": "inline-generative-ui",
       "en": "Inline Generative UI",
       "zh": "内联式生成界面",
-      "note": "在对话流中直接呈现 AI 动态生成或组合的界面，如表单、图表、计算器与原型；是 GenUI 的一种呈现形式。",
+      "note": "在对话流或当前内容区域直接呈现 AI 动态生成或组合的界面，如表单、图表、计算器与原型；强调生成机制与内联位置，界面不一定可操作。",
       "example": "Render an inline Generative UI in the conversation：在对话中直接呈现生成式界面",
       "chapter": 24,
       "level": 2,
-      "category": "agent"
+      "category": "ai-ui-design"
     },
     {
       "id": "inline-interactive-ui",
@@ -2182,17 +2189,17 @@ window.GITHUB_VOCABULARY = {
       "example": "Present an inline interactive UI instead of opening a new page：直接在当前对话中呈现可交互界面，而非跳转独立页面",
       "chapter": 24,
       "level": 1,
-      "category": "agent"
+      "category": "ai-ui-design"
     },
     {
       "id": "inline-interactive-prototype",
       "en": "Inline Interactive Prototype (IIP)",
       "zh": "内联式交互原型",
-      "note": "直接在对话中呈现、可操作的产品设计原型，用于需求沟通、交互验证与快速决策，不限定保真度。IIP 为本站建议的协作简称，并非行业统一标准；原型也可由非 AI 方式制作。",
+      "note": "直接嵌入对话流或当前内容区域、可操作的产品设计原型，用于需求沟通与交互验证，不限定保真度。IIP 是本站建议的协作简称，并非统一行业标准或特定平台官方名称；不一定由 AI 生成。",
       "example": "Create an inline interactive prototype before coding：编码前在对话中验证产品交互",
       "chapter": 24,
       "level": 1,
-      "category": "agent"
+      "category": "ai-ui-design"
     },
     {
       "id": "inline-interactive-wireframe",
@@ -2202,7 +2209,67 @@ window.GITHUB_VOCABULARY = {
       "example": "Use an inline interactive wireframe to validate navigation：用内联低保真线框图验证导航",
       "chapter": 24,
       "level": 2,
-      "category": "agent"
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "intelligent-ui",
+      "en": "Intelligent UI (IUI)",
+      "zh": "智能用户界面",
+      "note": "运用 AI、推理、推荐或上下文理解等能力辅助人机交互的广义概念；Intelligent User Interfaces（IUI）也是研究领域名称。可以是预设界面，不要求实时生成，也不是 GenUI 的严格同义词。",
+      "example": "An intelligent UI recommends relevant next actions：智能界面推荐相关下一步操作",
+      "chapter": 24,
+      "level": 1,
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "conversational-ui",
+      "en": "Conversational UI (CUI)",
+      "zh": "对话式用户界面",
+      "note": "以自然语言对话组织人机交互，可采用文字或语音，既能只有文字，也可结合内联组件；不必生成新的界面。",
+      "example": "Use a conversational UI to collect requirements：用对话式界面收集需求",
+      "chapter": 24,
+      "level": 1,
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "adaptive-ui",
+      "en": "Adaptive UI",
+      "zh": "自适应用户界面",
+      "note": "界面根据用户、任务或使用情境调整布局、信息或行为，可基于规则或 AI；不等同于仅适配屏幕尺寸的响应式布局。",
+      "example": "An adaptive UI changes available actions based on context：根据场景调整可用操作",
+      "chapter": 24,
+      "level": 2,
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "wireframe",
+      "en": "Wireframe",
+      "zh": "线框图",
+      "note": "用于表达信息结构、布局、内容层次的设计稿，通常低保真；可以是静态的，也可连接为可操作的原型。",
+      "example": "Review the wireframe before visual design：视觉设计前审查线框图",
+      "chapter": 24,
+      "level": 1,
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "mockup",
+      "en": "Mockup",
+      "zh": "视觉设计稿／效果稿",
+      "note": "用于表现拟定产品视觉外观的设计稿，通常是静态的，不保证点击、输入或业务逻辑可用。",
+      "example": "Approve the mockup before implementing the interface：实现界面前确认视觉设计稿",
+      "chapter": 24,
+      "level": 1,
+      "category": "ai-ui-design"
+    },
+    {
+      "id": "interactive-prototype",
+      "en": "Interactive Prototype",
+      "zh": "交互原型",
+      "note": "可模拟点击、选择、页面切换、输入或状态变化的设计验证成果，可低保真或高保真，可在对话内或独立页面中展示，不等于生产系统。",
+      "example": "Test the interactive prototype with representative tasks：用代表性任务验证交互原型",
+      "chapter": 24,
+      "level": 1,
+      "category": "ai-ui-design"
     }
   ]
 };

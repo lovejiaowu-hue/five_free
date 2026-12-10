@@ -21,13 +21,13 @@ assert.ok(css.includes("safe-area-inset-bottom"),"Install dialog must clear the 
 assert.ok(css.includes("max-width:390px"),"Narrow mobile header must remain usable");assert.ok(css.includes(".install-app-button"));assert.ok(sw.includes("cache.addAll"));assert.ok(sw.includes("self.skipWaiting"));assert.ok(sw.includes("self.clients.claim"));assert.ok(sw.includes('request.mode==="navigate"'));assert.ok(sw.includes('request.method!=="GET"'));assert.ok(sw.includes(cacheName));assert.ok(!sw.includes("https://"),"SW shell uses relative URLs");
 const handlers={},stored=new Map(),deleted=[],shellUrls=[];
 const cache={async addAll(urls){shellUrls.push(...urls);for(const url of urls)stored.set(url,new Response("cached:"+url));},async match(request){return stored.get(typeof request==="string"?request:request.url);},async put(request,response){stored.set(typeof request==="string"?request:request.url,response);}};
-const caches={async open(){return cache;},async keys(){return["five-free-pwa-v2.0.0","five-free-pwa-v2.0.1",cacheName,"other-cache"];},async delete(name){deleted.push(name);return true;}};
+const caches={async open(){return cache;},async keys(){return["five-free-pwa-v2.0.0","five-free-pwa-v2.0.1","five-free-pwa-v2.0.2",cacheName,"other-cache"];},async delete(name){deleted.push(name);return true;}};
 let claimed=0,skipped=0;const self={registration:{scope:"https://example.test/five_free/"},clients:{async claim(){claimed++;}},async skipWaiting(){skipped++;},addEventListener(name,callback){handlers[name]=callback;}};
 let networkFetch=async()=>new Response("network",{status:200});const sandbox={self,caches,URL,Response,console,fetch:(...args)=>networkFetch(...args)};
 vm.runInNewContext(sw,sandbox,{filename:"service-worker.js"});
 let installPromise;handlers.install({waitUntil(promise){installPromise=promise;}});await installPromise;
 assert.ok(shellUrls.some((url)=>url.endsWith("/five_free/index.html")));assert.ok(shellUrls.some((url)=>url.endsWith("/five_free/assets/js/pwa.js")));assert.equal(skipped,1);
-let activatePromise;handlers.activate({waitUntil(promise){activatePromise=promise;}});await activatePromise;assert.equal(claimed,1);assert.deepEqual(deleted,["five-free-pwa-v2.0.0","five-free-pwa-v2.0.1"]);
+let activatePromise;handlers.activate({waitUntil(promise){activatePromise=promise;}});await activatePromise;assert.equal(claimed,1);assert.deepEqual(deleted,["five-free-pwa-v2.0.0","five-free-pwa-v2.0.1","five-free-pwa-v2.0.2"].filter(name=>name!==cacheName));
 let externalIntercepted=false;handlers.fetch({request:{method:"GET",url:"https://outside.test/resource.js",mode:"cors"},respondWith(){externalIntercepted=true;}});assert.equal(externalIntercepted,false);
 networkFetch=async()=>{throw new Error("offline");};let offlineResponse;
 handlers.fetch({request:{method:"GET",url:"https://example.test/five_free/",mode:"navigate"},respondWith(promise){offlineResponse=promise;}});

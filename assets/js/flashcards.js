@@ -122,8 +122,8 @@
     const percent = s.total ? Math.round(100 * s.mastered / s.total) : 0;
     return '<section class="wc-hero"><div class="wc-hero-body">' +
       '<div class="wc-eyebrow"><span class="wc-eyebrow-dot"></span> GITHUB ENGLISH LAB · BILINGUAL FLASHCARDS</div>' +
-      '<h1>每天抽几张，<span>看懂 GitHub 英文。</span></h1>' +
-      '<p>专为产品经理准备的 GitHub 操作英语。翻卡学意思、听英文发音、结合实际场景记忆；不会的留下复习，掌握的随手标记。</p>' +
+      '<h1>每天抽几张，<span>读懂 AI 产品工程。</span></h1>' +
+      '<p>专为产品经理准备的 GitHub、AI 协作与界面设计术语。翻卡学意思、听英文发音、结合实际场景记忆；不会的留下复习，掌握的随手标记。</p>' +
       '<div class="wc-hero-tags"><span>' + icon("layers") + cards.length + ' 张术语卡</span><span>' + icon("compass") + topics.length + ' 个学习主题</span><span>' + icon("shield-check") + '进度保存在当前设备</span></div></div>' +
       '<div class="wc-hero-graphic" aria-hidden="true"><div class="wc-hero-card wc-hero-card-back">PULL REQUEST</div><div class="wc-hero-card wc-hero-card-middle">COMMIT</div><div class="wc-hero-card wc-hero-card-front"><span>ENGLISH → 中文</span><strong>Repository</strong><small>/rɪˈpɒzɪtɔːri/</small><div>仓库 · 项目代码资产</div></div></div></section>' +
       '<div class="wc-stats">' +
@@ -140,7 +140,7 @@
       '</span><div class="wc-stat-info"><strong>' + count + '</strong><small>' + label + '</small></div></div>';
   }
   function topicButtons() {
-    let output = '<div class="wc-section-label"><div><span class="wc-kicker">01 / TOPIC</span><h2>选择学习主题</h2></div><span>按实际 GitHub 使用场景分类</span></div>' +
+    let output = '<div class="wc-section-label"><div><span class="wc-kicker">01 / TOPIC</span><h2>选择学习主题</h2></div><span>按产品工程与设计场景分类</span></div>' +
       '<div class="wc-topics"><button class="wc-topic' + (state.topic === "all" ? " selected" : "") +
       '" data-wc-topic="all"><span class="wc-topic-pict">' + icon("layers") +
       '</span><span class="wc-topic-copy"><b>全部词汇</b><small>' + cards.length + ' 张</small></span></button>';
@@ -278,7 +278,7 @@
       toolbar() + (state.tab === "cards" ? cardBody() : listBody()) +
       '</section></div>' +
       '<div class="wc-source-note">' + icon("book-open") +
-      '<p><strong>内容来源：</strong>本站《GitHub 中文使用手册》及 AI 产品设计扩展术语，共 215 张卡。扩展卡归入第 24 章 AI 协作研发实战；发音使用浏览器自带语音合成。</p></div>' +
+      '<p><strong>内容来源：</strong>本站《GitHub 中文使用手册》及 AI 产品设计扩展术语，共 221 张卡。扩展卡归入第 24 章 AI 协作研发实战；发音使用浏览器自带语音合成。</p></div>' +
       '<div class="wc-footer-actions"><button data-wc-action="reset">' + icon("refresh-cw") +
       '清空学习标记</button><span>数据仅保存在此设备浏览器 · 无需注册登录</span></div>' +
       '<div class="wc-toast" id="wcToast" role="status" aria-live="polite"></div></div>';
