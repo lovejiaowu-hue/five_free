@@ -22,16 +22,16 @@ const window = {
 const sandbox = { window, document, localStorage, console, Date, Map, Math, JSON,
   navigator: {}, SpeechSynthesisUtterance: undefined };
 vm.runInNewContext(fs.readFileSync("assets/js/vocabulary.js", "utf8"), sandbox);
-assert.equal(window.GITHUB_VOCABULARY.items.length, 215, "Original 210 + 5 GenUI terms");
-assert.equal(window.GITHUB_VOCABULARY.items.filter(x => x.chapter === 24).length, 86);
+assert.equal(window.GITHUB_VOCABULARY.items.length, 221, "Original 210 + 11 AI UI/design terms");
+assert.equal(window.GITHUB_VOCABULARY.items.filter(x => x.chapter === 24).length, 92);
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "repository"), "Must keep old saved card IDs");
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "ci"), "Original CI card remains");
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "not-verified"), "New status card exists");
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "agents-md"), "New AI workflow terms exist");
-assert.equal(window.GITHUB_VOCABULARY.groups.length, 7);
-for (const id of ["generative-ui","inline-generative-ui","inline-interactive-ui","inline-interactive-prototype","inline-interactive-wireframe"]) {
+assert.equal(window.GITHUB_VOCABULARY.groups.length, 8);
+for (const id of ["generative-ui","inline-generative-ui","inline-interactive-ui","inline-interactive-prototype","inline-interactive-wireframe","intelligent-ui","conversational-ui","adaptive-ui","wireframe","mockup","interactive-prototype"]) {
   const card = window.GITHUB_VOCABULARY.items.find(x => x.id === id);
-  assert.ok(card && card.en && card.zh && card.note && card.example && card.chapter === 24 && card.category === "agent", "GenUI card: " + id);
+  assert.ok(card && card.en && card.zh && card.note && card.example && card.chapter === 24 && card.category === "ai-ui-design", "GenUI card: " + id);
 }
 vm.runInNewContext(fs.readFileSync("assets/js/flashcards.js", "utf8"), sandbox);
 
@@ -42,7 +42,9 @@ window.GithubFlashcards.mount(root);
 assert.ok(root.innerHTML.includes("抽卡学习"), "Cards should render");
 assert.ok(root.innerHTML.includes("data-wc-action=\"flip\""), "Flip control required");
 assert.ok(root.innerHTML.includes("未掌握"), "Default practice filter required");
-assert.equal(window.GithubFlashcards.count(), 215);
+assert.ok(root.innerHTML.includes('data-wc-topic="ai-ui-design"'), "Dedicated AI UI topic is visible");
+assert.equal(window.GITHUB_VOCABULARY.items.filter(x => x.category === "ai-ui-design").length, 11);
+assert.equal(window.GithubFlashcards.count(), 221);
 
 const first = window.GITHUB_VOCABULARY.items[0];
 assert.ok(first.en && first.zh && first.note && first.example);
@@ -62,4 +64,4 @@ assert.equal(window.GithubFlashcards.stats().saved, 1);
 click("favorite", first.id);
 assert.equal(window.GithubFlashcards.stats().saved, 0);
 assert.ok(storage.get("five-github-words-v1"), "Progress must persist");
-console.log("PASS: flashcard boot, 215 terms (210 original + 5 GenUI), chapter 24, flip, marks and persistence");
+console.log("PASS: flashcard boot, 221 terms (210 original + 11 AI UI/design), chapter 24, flip, marks and persistence");

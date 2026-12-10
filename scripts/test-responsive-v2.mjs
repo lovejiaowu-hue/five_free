@@ -77,7 +77,7 @@ assert.match(home, /<section class="hero">[\s\S]*<\/section><aside class="pc-sta
   "Hero and quick-learning panel must be siblings in the desktop grid");
 const vocabSandbox = { window: {} };
 vm.runInNewContext(vocabJS, vocabSandbox);
-assert.equal(vocabSandbox.window.GITHUB_VOCABULARY.items.length, 215);
-assert.equal(vocabSandbox.window.GITHUB_VOCABULARY.groups.length, 7);
+assert.equal(vocabSandbox.window.GITHUB_VOCABULARY.items.length, 221);
+assert.equal(vocabSandbox.window.GITHUB_VOCABULARY.groups.length, 8);
 assert.equal((read("docs/GitHub_中文使用手册_2026-10.md").match(/^## \d{2}\./gm) || []).length, 27);
-console.log("PASS: responsive V2 CSS breakpoints, PC dashboard DOM, 27 chapters and 215 cards");
+console.log("PASS: responsive V2 CSS breakpoints, PC dashboard DOM, 27 chapters and 221 cards");

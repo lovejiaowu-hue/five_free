@@ -7,3 +7,4 @@
 - [METHOD-0001 · 三阶段 AI 协作研发流程 V3.0](METHOD-0001.md)：产品定义、集中研发测试与本地人工验收的一轮交付方法；网站展示已授权，实际发布以 Pages 部署结果为准。
 - [METHOD-0002 · 受限 Chat 容器 AI Coding 研发经验 V1.0](METHOD-0002.md)：Chat 优先研发、单任务推进、GitHub 候选交付与本地人工验收闭环；网站展示已授权，实际发布以 Pages 部署结果为准。
 - [METHOD-0003 · 以 GitHub 为云端中心的轻量工程治理 V1.0](METHOD-0003.md)：Commit 历史、Issue 任务、PR 交付、main 稳定基线与持续记忆；网站展示已授权，实际发布以 Pages 部署结果为准。
+- [METHOD-0004 · 从 Intelligent UI 到内联式交互原型：AI 产品设计术语与实战方法](METHOD-0004.md)：AI 界面与产品设计独立专题；网站展示已授权。
