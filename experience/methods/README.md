@@ -8,3 +8,4 @@
 - [METHOD-0002 · 受限 Chat 容器 AI Coding 研发经验 V1.0](METHOD-0002.md)：Chat 优先研发、单任务推进、GitHub 候选交付与本地人工验收闭环；网站展示已授权，实际发布以 Pages 部署结果为准。
 - [METHOD-0003 · 以 GitHub 为云端中心的轻量工程治理 V1.0](METHOD-0003.md)：Commit 历史、Issue 任务、PR 交付、main 稳定基线与持续记忆；网站展示已授权，实际发布以 Pages 部署结果为准。
 - [METHOD-0004 · 从 Intelligent UI 到内联式交互原型：AI 产品设计术语与实战方法](METHOD-0004.md)：AI 界面与产品设计独立专题；网站展示已授权。
+- [METHOD-0005 · 受限环境 AI Coding：模式 B 与 Git 子树源码快照](METHOD-0005.md)：需求评审前置、A/B 选型、Git Tree 子树快照及完整工作区交接；网站展示已授权。
