@@ -67,7 +67,7 @@ document.getElementById("openSearch").onclick=showSearch;
 document.getElementById("closeSearch").onclick=hideSearch;
 document.getElementById("searchBackdrop").onclick=function(e){if(e.target===this)hideSearch()};
 document.getElementById("searchInput").oninput=paintResults;
-document.getElementById("searchInput").onkeydown=function(e){if(e.key==="Enter"){var b=document.querySelector(".search-result");if(b)go(b.dataset.go)}};
+document.getElementById("searchInput").onkeydown=function(e){if(e.key==="Enter"){var b=document.querySelector("#searchResults .search-result");if(b){if(b.dataset.wordSearch){hideSearch();location.hash="#/words";if(window.GithubFlashcards)window.GithubFlashcards.openSearchTerm(b.dataset.wordSearch)}else if(b.dataset.go){go(b.dataset.go)}}}};
 document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"||e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();showSearch()}else if(e.key==="Escape"){hideSearch();document.body.classList.remove("menu-open")}});
 document.getElementById("toggleTheme").onclick=function(){document.body.classList.toggle("dark");try{localStorage.setItem("github-guide-theme",document.body.classList.contains("dark")?"dark":"light")}catch(e){}};
 try{if(localStorage.getItem("github-guide-theme")==="dark")document.body.classList.add("dark")}catch(e){}
