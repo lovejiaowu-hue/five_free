@@ -1,8 +1,15 @@
-/* 保留原有术语 ID 与学习记录；独立 AI 界面与产品设计专题。 */
+/* 保留原有术语 ID 与学习记录；新增 PER / AI-Native 产品工程交付专题。 */
 window.GITHUB_VOCABULARY = {
-  "version": "2026-12-10",
-  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；AI 界面与产品设计专题 METHOD-0004",
+  "version": "2026-12-18",
+  "basis": "docs/GitHub_中文使用手册_2026-10.md（原 23 章 + 第 24 章 AI 协作研发实战）；AI 界面与产品设计专题 METHOD-0004；PER 与 AI-Native 产品交付三级标准 METHOD-0007",
   "groups": [
+    {
+      "id": "product-engineering",
+      "name": "AI-Native 产品工程交付",
+      "en": "AI-NATIVE PRODUCT ENGINEERING",
+      "description": "PER、LV1–LV3 产品交付标准与灰度验证术语",
+      "icon": "layers"
+    },
     {
       "id": "ai-ui-design",
       "name": "AI 界面与产品设计",
@@ -2270,6 +2277,126 @@ window.GITHUB_VOCABULARY = {
       "chapter": 24,
       "level": 1,
       "category": "ai-ui-design"
+    },
+    {
+      "id": "per",
+      "en": "Product Engineering Release (PER)",
+      "zh": "产品工程灰度包",
+      "note": "AI-Native 产品交付 LV3 标准：完整可运行产品工程、L1–L3 文档体系和多人灰度体验，形成可验证、可验收、可交接的工程资产。",
+      "example": "Deliver a Product Engineering Release：交付完整产品工程灰度包",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "ai-native",
+      "en": "AI-Native",
+      "zh": "AI 原生",
+      "note": "从产品定义、设计、构建到验证都以 AI 能力和人机协作为基础来组织，而不是仅在传统流程中增加 AI 工具。",
+      "example": "AI-Native product development：AI 原生产品开发",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "product-delivery-level",
+      "en": "Product Delivery Level",
+      "zh": "产品交付等级",
+      "note": "描述产品交付成果的成熟度。此框架分为 LV1 传统型、LV2 需求型、LV3 产品工程型（PER）。",
+      "example": "Choose the appropriate product delivery level：选择合适的产品交付等级",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "lv1-traditional",
+      "en": "LV1 · Traditional",
+      "zh": "LV1 · 传统型",
+      "note": "交付 Axure 原型和需求文档，主要用于描述产品构想；常见风险是需求、规则和可操作体验不足。",
+      "example": "Axure prototype plus requirements：Axure 原型加需求文档",
+      "chapter": 24,
+      "level": 2,
+      "category": "product-engineering"
+    },
+    {
+      "id": "lv2-requirements",
+      "en": "LV2 · Requirements-defined",
+      "zh": "LV2 · 需求型",
+      "note": "交付完整 ITERATION（范围、字段契约、确定性规则、验收矩阵）和 HTML 交互原型，并完成需求质检。",
+      "example": "A reviewed ITERATION with an HTML prototype：经过质检的 ITERATION 与 HTML 原型",
+      "chapter": 24,
+      "level": 2,
+      "category": "product-engineering"
+    },
+    {
+      "id": "lv3-product-engineering",
+      "en": "LV3 · Product Engineering",
+      "zh": "LV3 · 产品工程型",
+      "note": "交付完整产品工程包（前端、后台、SQLite Mock）、L1–L3 完整文档体系及多人灰度体验；PER 对应此等级。",
+      "example": "A runnable product engineering package：可运行的产品工程包",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "gray-validation",
+      "en": "Gray Validation",
+      "zh": "多人灰度体验",
+      "note": "邀请目标用户或体验者实际操作产品，在正式生产研发前验证需求理解、业务规则、流程和体验；反馈应形成明确产品决策。",
+      "example": "Run a Gray Validation：开展多人灰度体验",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "product-engineering-build",
+      "en": "Build",
+      "zh": "产品工程构建",
+      "note": "PER 生命周期第一阶段：依据确定性需求构建前端、后台、核心业务逻辑和必要 Mock 能力，并完善关联文档。",
+      "example": "Build the product engineering package：构建产品工程包",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "product-acceptance",
+      "en": "Acceptance",
+      "zh": "产品验收",
+      "note": "依据需求范围和验收矩阵，确认产品功能、业务行为与体验是否达到约定标准；不等于生产工程验收。",
+      "example": "Complete product acceptance：完成产品验收",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "engineering-handoff",
+      "en": "Handoff",
+      "zh": "正式研发交接",
+      "note": "将产品基线、文档、源码、设计资产、验证证据、Mock 边界和真实环境对接事项交给正式研发。",
+      "example": "Prepare the engineering handoff：准备正式研发交接",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
+    },
+    {
+      "id": "product-evolution",
+      "en": "Evolution",
+      "zh": "持续演进",
+      "note": "在已验收产品基线上继承需求、设计、源码和验证证据，持续工程化、接入真实业务并迭代产品。",
+      "example": "Continue product evolution：持续推进产品演进",
+      "chapter": 24,
+      "level": 2,
+      "category": "product-engineering"
+    },
+    {
+      "id": "lv-vs-l-document-levels",
+      "en": "Product Levels vs Document Levels",
+      "zh": "产品交付等级与文档层级",
+      "note": "LV1–LV3 表示产品交付成熟度；L1–L3 表示 L1 长期产品定义、L2 ITERATION、L3 DEVPLAN。两套层级不能混用。",
+      "example": "Do not confuse LV3 with L3：不要混淆 LV3 与 L3",
+      "chapter": 24,
+      "level": 1,
+      "category": "product-engineering"
     }
   ]
 };
