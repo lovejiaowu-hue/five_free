@@ -49,7 +49,9 @@ for (const id of ["per","ai-native","product-delivery-level","lv1-traditional","
   const card = window.GITHUB_VOCABULARY.items.find(x => x.id === id);
   assert.ok(card && card.en && card.zh && card.note && card.example && card.chapter === 24 && card.category === "product-engineering", "PER card: " + id);
 }
-assert.equal(window.GithubFlashcards.count(), 234);\nconst shaCard = window.GITHUB_VOCABULARY.items.find(x => x.id === "sha");\nassert.ok(shaCard && shaCard.en.includes("SHA") && shaCard.zh.includes("哈希") && shaCard.note.includes("commit") && shaCard.category === "version", "SHA definition must be searchable and categorized");
+assert.equal(window.GithubFlashcards.count(), 234);
+const shaCard = window.GITHUB_VOCABULARY.items.find(x => x.id === "sha");
+assert.ok(shaCard && shaCard.en.includes("SHA") && shaCard.zh.includes("哈希") && shaCard.note.includes("commit") && shaCard.category === "version", "SHA definition must be searchable and categorized");
 // Global search handoff must open the glossary with the selected term prefilled.
 window.GithubFlashcards.openSearchTerm("PER");
 assert.ok(root.innerHTML.includes('value="PER"'), "Global PER search must prefill glossary search");
