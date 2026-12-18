@@ -10,3 +10,4 @@
 - [METHOD-0004 · 从 Intelligent UI 到内联式交互原型：AI 产品设计术语与实战方法](METHOD-0004.md)：AI 界面与产品设计独立专题；网站展示已授权。
 - [METHOD-0005 · 受限环境 AI Coding：模式 B 与 Git 子树源码快照](METHOD-0005.md)：需求评审前置、A/B 选型、Git Tree 子树快照及完整工作区交接；网站展示已授权。
 - [METHOD-0006 · ChatGPT的无限量邪修结束了：从 Chat、Work 合并到 Dots 的能力再认识](METHOD-0006.md)：共享额度、推理层级、Dots 自主性与 AI Coding 分工的完整经验；已授权在经验频道展示，实际上线以 Pages 部署结果为准。
+- [METHOD-0007 · 从需求交付到产品工程交付：PER 与 AI-Native 三级产品交付标准](METHOD-0007.md)：PER 定义、LV1–LV3 产品交付成熟度、核心特点、Gray Validation、研发交接与持续演进；已授权在经验频道展示，实际上线以 Pages 部署结果为准。
