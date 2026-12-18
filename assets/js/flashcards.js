@@ -429,6 +429,7 @@
   }
   function mount(target) {
     root = target;
+    if (window.FIVE_WORD_SEARCH_QUERY) { state.topic = "all"; state.filter = "all"; state.tab = "list"; state.search = window.FIVE_WORD_SEARCH_QUERY; window.FIVE_WORD_SEARCH_QUERY = ""; }
     // Returning to the study route always starts with the question side.
     // Keep word, status, favorites and learning records unchanged.
     state.flipped = false;
@@ -462,7 +463,7 @@
   }
   readSaved();
   document.addEventListener("keydown", keyboard);
-  window.GithubFlashcards = { mount: mount, count: () => cards.length, stats: stats, resetSession: () => {
+  window.GithubFlashcards = { mount: mount, openSearchTerm: (term) => { state.topic = "all"; state.filter = "all"; state.tab = "list"; state.search = String(term || ""); if (root) draw(); else window.FIVE_WORD_SEARCH_QUERY = state.search; }, count: () => cards.length, stats: stats, resetSession: () => {
     state.tab = "cards"; state.topic = "all"; state.filter = "practice"; state.flipped = false;
     state.index = 0; state.search = "";
   }};
