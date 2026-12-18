@@ -2279,6 +2279,16 @@ window.GITHUB_VOCABULARY = {
       "category": "ai-ui-design"
     },
     {
+      "id": "sha",
+      "en": "SHA (Secure Hash Algorithm)",
+      "zh": "安全散列算法／哈希值",
+      "note": "一种生成固定长度摘要的密码学散列算法。在 Git 中，SHA 值常用作对象的唯一标识（例如 commit、tree、blob）；常见仓库使用 40 位十六进制 SHA-1 标识，也有采用 SHA-256 的仓库。它不是文件路径，也不等同于版本号；看到 commit SHA，通常就是该次提交的唯一标识。",
+      "example": "Check the commit SHA：核对这次提交的 SHA 标识",
+      "chapter": 24,
+      "level": 1,
+      "category": "version"
+    },
+    {
       "id": "per",
       "en": "Product Engineering Release (PER)",
       "zh": "产品工程灰度包",
