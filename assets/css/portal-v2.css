@@ -84,3 +84,5 @@ body.dark .five-return-link img{filter:invert(1)}
 .five-article-header:has(.five-return-link){padding-top:16px}
 .five-editorial-page .five-article-header .chapter-sub{margin-bottom:0}
 @media(max-width:760px){#main>.view,body.five-full-channel #main>.view{padding-top:12px}.five-global-nav a{min-height:34px}.five-return-link{margin-bottom:12px;min-height:36px}.five-article-header:has(.five-return-link){padding-top:12px}}
+
+.five-reading-brand span{background:transparent}.five-reading-brand img{width:100%;height:100%;object-fit:contain;filter:none}
