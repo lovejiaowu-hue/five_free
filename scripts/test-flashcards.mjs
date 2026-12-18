@@ -22,8 +22,8 @@ const window = {
 const sandbox = { window, document, localStorage, console, Date, Map, Math, JSON,
   navigator: {}, SpeechSynthesisUtterance: undefined };
 vm.runInNewContext(fs.readFileSync("assets/js/vocabulary.js", "utf8"), sandbox);
-assert.equal(window.GITHUB_VOCABULARY.items.length, 233, "Original 210 + 11 AI UI/design + 12 PER terms");
-assert.equal(window.GITHUB_VOCABULARY.items.filter(x => x.chapter === 24).length, 104);
+assert.equal(window.GITHUB_VOCABULARY.items.length, 234, "Original 210 + 11 AI UI/design + 12 PER + SHA");
+assert.equal(window.GITHUB_VOCABULARY.items.filter(x => x.chapter === 24).length, 105);
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "repository"), "Must keep old saved card IDs");
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "ci"), "Original CI card remains");
 assert.ok(window.GITHUB_VOCABULARY.items.find(x => x.id === "not-verified"), "New status card exists");
@@ -49,7 +49,7 @@ for (const id of ["per","ai-native","product-delivery-level","lv1-traditional","
   const card = window.GITHUB_VOCABULARY.items.find(x => x.id === id);
   assert.ok(card && card.en && card.zh && card.note && card.example && card.chapter === 24 && card.category === "product-engineering", "PER card: " + id);
 }
-assert.equal(window.GithubFlashcards.count(), 233);
+assert.equal(window.GithubFlashcards.count(), 234);\nconst shaCard = window.GITHUB_VOCABULARY.items.find(x => x.id === "sha");\nassert.ok(shaCard && shaCard.en.includes("SHA") && shaCard.zh.includes("哈希") && shaCard.note.includes("commit") && shaCard.category === "version", "SHA definition must be searchable and categorized");
 // Global search handoff must open the glossary with the selected term prefilled.
 window.GithubFlashcards.openSearchTerm("PER");
 assert.ok(root.innerHTML.includes('value="PER"'), "Global PER search must prefill glossary search");
@@ -77,4 +77,4 @@ assert.equal(window.GithubFlashcards.stats().saved, 1);
 click("favorite", first.id);
 assert.equal(window.GithubFlashcards.stats().saved, 0);
 assert.ok(storage.get("five-github-words-v1"), "Progress must persist");
-console.log("PASS: flashcard boot, 233 terms (210 original + 11 AI UI/design + 12 PER), chapter 24, flip, marks and persistence");
+console.log("PASS: flashcard boot, 234 terms (210 original + 11 AI UI/design + 12 PER + SHA), chapter 24, flip, marks and persistence");
