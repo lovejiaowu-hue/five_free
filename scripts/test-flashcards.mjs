@@ -50,6 +50,14 @@ for (const id of ["per","ai-native","product-delivery-level","lv1-traditional","
   assert.ok(card && card.en && card.zh && card.note && card.example && card.chapter === 24 && card.category === "product-engineering", "PER card: " + id);
 }
 assert.equal(window.GithubFlashcards.count(), 233);
+// Global search handoff must open the glossary with the selected term prefilled.
+window.GithubFlashcards.openSearchTerm("PER");
+assert.ok(root.innerHTML.includes('value="PER"'), "Global PER search must prefill glossary search");
+assert.ok(root.innerHTML.includes('data-wc-tab="list" class="active"'), "Global term search must open the glossary tab");
+window.GithubFlashcards.openSearchTerm("产品工程灰度包");
+assert.ok(root.innerHTML.includes('value="产品工程灰度包"'), "Chinese term search must prefill glossary search");
+window.GithubFlashcards.openSearchTerm("LV3");
+assert.ok(root.innerHTML.includes('value="LV3"'), "Level abbreviation search must prefill glossary search");
 
 const first = window.GITHUB_VOCABULARY.items[0];
 assert.ok(first.en && first.zh && first.note && first.example);
