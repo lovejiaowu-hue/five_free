@@ -53,7 +53,7 @@ test "$(git rev-parse "$SNAPSHOT^{tree}")" = "$APP_TREE"
 git push origin "$SNAPSHOT:refs/heads/delivery/app-v1"
 ```
 
-下载地址格式：`https://github.com/OWNER/REPO/archive/COMMIT_SHA.zip`。将 COMMIT_SHA 替换为完整快照提交标识。私有仓库仍需访问权限。使用固定提交而不是可变分支；保留交付引用，避免对象失去可达性。新版本使用新的交付引用，不强制覆盖旧版本。
+下载地址格式（使用 HTTPS 协议）：`github.com/OWNER/REPO/archive/COMMIT_SHA.zip`。将 COMMIT_SHA 替换为完整快照提交标识。私有仓库仍需访问权限。使用固定提交而不是可变分支；保留交付引用，避免对象失去可达性。新版本使用新的交付引用，不强制覆盖旧版本。
 
 受限 Agent 环境也可考虑 Git Database API，但须确认接口是否支持无父提交；不能假定所有连接器都具备此能力。
 
