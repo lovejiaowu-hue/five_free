@@ -28,7 +28,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(index\.html|assets/|scripts/(build-pages|check-pages-bundle|test-browser-layout-v3)\.mjs|\.github/workflows/deploy-pages\.yml)'; then
+          if git diff --name-only "$BASE_SHA" HEAD | grep -Eq '^(index\.html|openfive\.html|assets/|scripts/(build-pages|check-pages-bundle|test-browser-layout-v3)\.mjs|\.github/workflows/deploy-pages\.yml)'; then
             echo "browser=true" >> "$GITHUB_OUTPUT"
           else
             echo "browser=false" >> "$GITHUB_OUTPUT"
