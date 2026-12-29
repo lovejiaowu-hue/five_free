@@ -86,6 +86,7 @@ function html(id,body,date,category) {
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
 copy("index.html");
+copy("openfive.html");
 copy("manifest.webmanifest");
 copy("service-worker.js");
 walk("assets");

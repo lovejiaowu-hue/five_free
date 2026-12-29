@@ -4,6 +4,8 @@ import vm from "node:vm";
 
 const read = p => fs.readFileSync(p, "utf8");
 const html = read("index.html");
+const openfivePage = read("openfive.html");
+if (!html.includes('href="./openfive.html">OpenFive 百科</a>') || !openfivePage.includes("OPENFIVE / PLATFORM FIELD GUIDE") || !openfivePage.includes("运维后台 ≠ 宝塔面板")) throw Error("OpenFive public knowledge page or portal entry missing");
 const site = read("assets/js/site.js");
 const flash = read("assets/js/flashcards.js");
 const vocab = read("assets/js/vocabulary.js");
