@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b43">
+<meta name="description" content="OpenFive 技术与产品百科：了解平台架构、产品能力、运行环境、服务器、部署运维与工程术语。">
+<title>OpenFive 技术与产品百科 · Five Free</title>
+<link rel="icon" href="./assets/icons/pwa/openfive-favicon.png" type="image/png">
+<link rel="stylesheet" href="./assets/css/site.css">
+<style>
+:root{--atlas-ink:#17343a;--atlas-muted:#63777a;--atlas-line:#dce7e5;--atlas-paper:#f5f8f7;--atlas-card:#fff;--atlas-accent:#167b70;--atlas-soft:#e8f3f0}
+body{background:var(--atlas-paper);color:var(--atlas-ink)}body.dark{--atlas-ink:#e4efec;--atlas-muted:#9aadaa;--atlas-line:#314846;--atlas-paper:#101c1d;--atlas-card:#182829;--atlas-accent:#73c8b8;--atlas-soft:#203b38}
+.atlas-top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--atlas-card) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--atlas-line);padding:14px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.atlas-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--atlas-ink);font-weight:750}.atlas-brand img{width:34px;height:34px;object-fit:contain}.atlas-brand small{display:block;font-size:10px;letter-spacing:.14em;color:var(--atlas-muted);font-weight:600}
+.atlas-actions{display:flex;align-items:center;gap:10px}.atlas-actions a,.atlas-actions button{border:1px solid var(--atlas-line);background:var(--atlas-card);color:var(--atlas-ink);border-radius:999px;padding:9px 14px;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+.atlas-layout{max-width:1440px;margin:auto;padding:28px clamp(16px,3vw,44px) 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+.atlas-side{position:sticky;top:84px;align-self:start;background:var(--atlas-card);border:1px solid var(--atlas-line);border-radius:18px;padding:20px;max-height:calc(100vh - 110px);overflow:auto}
+.atlas-side h3{font-size:11px;letter-spacing:.14em;color:var(--atlas-muted);margin:2px 0 14px}.atlas-nav{display:grid;gap:5px}.atlas-nav button{border:0;background:transparent;color:var(--atlas-muted);text-align:left;padding:10px 12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.atlas-nav button.active,.atlas-nav button:hover{background:var(--atlas-soft);color:var(--atlas-accent);font-weight:700}
+.atlas-main{min-width:0}.atlas-hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(28px,5vw,58px);background:linear-gradient(125deg,#123b43,#1c625b 58%,#397d70);color:#f4fbf8;margin-bottom:22px}
+.atlas-hero:after{content:"OF";position:absolute;right:3%;bottom:-34%;font-size:clamp(180px,28vw,380px);font-weight:900;letter-spacing:-.12em;color:#ffffff0b;pointer-events:none}
+.atlas-kicker{font-size:11px;letter-spacing:.2em;color:#b9ddd4;font-weight:750}.atlas-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.08;letter-spacing:-.045em;margin:18px 0 14px;max-width:780px}.atlas-hero p{max-width:760px;color:#d7e9e4;line-height:1.8;font-size:15px;margin:0}.atlas-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.atlas-pills span{border:1px solid #ffffff40;background:#ffffff12;border-radius:999px;padding:7px 11px;font-size:12px;color:#e2f2ed}
+.atlas-tools{display:flex;gap:12px;align-items:center;margin:20px 0;flex-wrap:wrap}.atlas-search{flex:1;min-width:220px;position:relative}.atlas-search input{width:100%;box-sizing:border-box;border:1px solid var(--atlas-line);background:var(--atlas-card);color:var(--atlas-ink);border-radius:13px;padding:14px 16px 14px 44px;font:inherit;font-size:14px;outline:none}.atlas-search input:focus{border-color:var(--atlas-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--atlas-accent) 14%,transparent)}.atlas-search span{position:absolute;left:15px;top:13px;color:var(--atlas-muted)}
+.atlas-count{font-size:12px;color:var(--atlas-muted)}
+.atlas-section{scroll-margin-top:90px;margin:30px 0 42px}.atlas-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:15px}.atlas-section-head small{display:block;color:var(--atlas-accent);font-size:10px;letter-spacing:.16em;font-weight:800}.atlas-section-head h2{margin:5px 0 0;font-size:24px;letter-spacing:-.03em}.atlas-section-head p{margin:0;color:var(--atlas-muted);font-size:12px}
+.atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.atlas-card{background:var(--atlas-card);border:1px solid var(--atlas-line);border-radius:16px;padding:19px;min-width:0;transition:transform .18s,border-color .18s}.atlas-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--atlas-accent) 45%,var(--atlas-line))}.atlas-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.atlas-card h3{font-size:16px;margin:0}.atlas-card .en{font-size:10px;color:var(--atlas-muted);letter-spacing:.07em}.atlas-tag{font-size:10px;color:var(--atlas-accent);background:var(--atlas-soft);padding:5px 8px;border-radius:999px;white-space:nowrap}.atlas-card p{color:var(--atlas-muted);font-size:13px;line-height:1.75;margin:12px 0 0}.atlas-card .detail{border-top:1px solid var(--atlas-line);margin-top:12px;padding-top:11px;color:var(--atlas-ink);font-size:12px;line-height:1.7}.atlas-card[hidden]{display:none}
+.atlas-note{background:var(--atlas-soft);border:1px solid var(--atlas-line);border-radius:14px;padding:16px 18px;color:var(--atlas-muted);font-size:12px;line-height:1.8}.atlas-note strong{color:var(--atlas-ink)}
+.atlas-footer{border-top:1px solid var(--atlas-line);padding:24px 0 0;margin-top:48px;color:var(--atlas-muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.atlas-layout{grid-template-columns:1fr}.atlas-side{position:static;max-height:none;padding:12px}.atlas-side h3{margin:2px 8px 8px}.atlas-nav{display:flex;overflow:auto;gap:4px}.atlas-nav button{white-space:nowrap}.atlas-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.atlas-top{padding:11px 14px}.atlas-actions a{display:none}.atlas-layout{padding:14px 12px 40px;gap:14px}.atlas-hero{border-radius:18px;padding:28px 22px}.atlas-hero p{font-size:13px}.atlas-section-head{align-items:start;flex-direction:column}.atlas-section-head h2{font-size:21px}.atlas-card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="atlas-top">
+<a class="atlas-brand" href="./index.html#/portal"><img src="./assets/icons/pwa/openfive-favicon.png" alt=""><span>Five Free <small>OPENFIVE KNOWLEDGE ATLAS</small></span></a>
+<div class="atlas-actions"><a href="./index.html#/portal">返回知识门户</a><button id="themeToggle" type="button">切换主题</button></div>
+</header>
+<div class="atlas-layout">
+<aside class="atlas-side"><h3>OPENFIVE ATLAS / 导航</h3><nav class="atlas-nav" id="atlasNav">
+<button class="active" data-target="overview">平台概览</button><button data-target="architecture">产品与架构</button><button data-target="environment">技术与运行环境</button><button data-target="server">服务器与网络</button><button data-target="operations">部署与运维</button><button data-target="engineering">研发与协作</button><button data-target="glossary">百科术语</button><button data-target="boundaries">边界与原则</button>
+</nav></aside>
+<main class="atlas-main">
+<section class="atlas-hero" id="overview"><div class="atlas-kicker">OPENFIVE / PLATFORM FIELD GUIDE</div><h1>理解 OpenFive，<br>从平台到工程。</h1><p>一份面向产品经理、开发者、AI Agent 与合作伙伴的技术与产品百科。把产品结构、技术基础、运行环境、服务器、部署运维和工程术语放在同一张知识地图里。</p><div class="atlas-pills"><span>产品架构</span><span>技术栈</span><span>服务器与运维</span><span>研发协作</span><span>术语百科</span></div></section>
+<div class="atlas-tools"><label class="atlas-search"><span>⌕</span><input id="atlasSearch" type="search" placeholder="搜索概念、组件、技术或运维术语…" autocomplete="off"></label><span class="atlas-count" id="atlasCount">浏览全部知识条目</span></div>
+<div class="atlas-note"><strong>阅读说明：</strong>本页是公开知识说明，不是生产环境操作手册。技术栈与架构用于解释系统组成；具体版本、服务器资源、网络地址、凭据、内部路径、部署策略和安全控制参数不在公开页面披露。能力状态以实际发布说明为准，规划方向不等于已上线功能。</div>
+<section class="atlas-section" id="architecture"><div class="atlas-section-head"><div><small>01 / PRODUCT & ARCHITECTURE</small><h2>产品与架构</h2></div><p>先理解系统由什么组成</p></div><div class="atlas-grid" id="architectureCards"></div></section>
+<section class="atlas-section" id="environment"><div class="atlas-section-head"><div><small>02 / TECHNOLOGY FOUNDATION</small><h2>技术与运行环境</h2></div><p>理解应用运行所依赖的技术</p></div><div class="atlas-grid" id="environmentCards"></div></section>
+<section class="atlas-section" id="server"><div class="atlas-section-head"><div><small>03 / SERVER & NETWORK</small><h2>服务器与网络</h2></div><p>理解服务器基础设施的职责</p></div><div class="atlas-grid" id="serverCards"></div></section>
+<section class="atlas-section" id="operations"><div class="atlas-section-head"><div><small>04 / DELIVERY & OPERATIONS</small><h2>部署与运维</h2></div><p>从固定版本到稳定运行</p></div><div class="atlas-grid" id="operationsCards"></div></section>
+<section class="atlas-section" id="engineering"><div class="atlas-section-head"><div><small>05 / ENGINEERING WORKFLOW</small><h2>研发与协作</h2></div><p>让需求、代码、验证和交付形成闭环</p></div><div class="atlas-grid" id="engineeringCards"></div></section>
+<section class="atlas-section" id="glossary"><div class="atlas-section-head"><div><small>06 / GLOSSARY</small><h2>百科术语</h2></div><p>按需搜索，不必从头读完</p></div><div class="atlas-grid" id="glossaryCards"></div></section>
+<section class="atlas-section" id="boundaries"><div class="atlas-section-head"><div><small>07 / PRINCIPLES & BOUNDARIES</small><h2>边界与原则</h2></div><p>哪些概念容易混淆</p></div><div class="atlas-grid" id="boundaryCards"></div></section>
+<footer class="atlas-footer"><span>Five Free · OpenFive 技术与产品百科</span><span>公开知识说明 · 持续更新 · 非生产运维指令</span></footer>
+</main></div>
+<script>
+(function(){
+"use strict";
+const groups={
+architecture:["architectureCards",[
+["OpenFive","AI-Native Open Application Platform","平台定位","以 AI 原生应用工程为起点，为个人与团队提供应用创建、接入、使用和共享的基础平台。","它不是单一 SaaS 业务软件，也不是操作系统。"],
+["Portal / 首页","Product Portal","产品入口","面向所有访客，承担品牌展示、公开内容阅读和应用发现。","首页负责发现，不承担登录用户的日常工作。"],
+["Dashboard / 工作区","Workspace","产品入口","登录用户使用个人事务、团队协作和应用的主要工作空间。","工作区与后台是不同入口，权限范围也不同。"],
+["Admin / 后台","Administration","产品入口","供授权管理员进行系统治理、内容运营、应用管理和运维操作。","后台权限由系统授权决定，不因团队所有者身份自动获得。"],
+["OpenFive Core","Platform Core","平台核心","平台级公共服务集合，负责身份映射、权限、应用治理、系统配置、API、事件和审计等基础契约。","Core 是平台公共能力，不等于所有业务功能都放进内核。"],
+["App Core","Application Core","应用治理","OpenFive Core 内负责应用注册、目录、类型、版本、状态、权限声明与生命周期管理的能力。","底层治理契约可复用，应用业务逻辑不强行统一。"],
+["Apps / 应用","Applications","生态资产","可独立使用的产品应用，按应用类型和接入方式纳入平台治理。","应用与游戏保留各自的产品入口和业务逻辑。"],
+["Games / 游戏","Games","生态资产","具有独立玩法、运行方式和用户体验的游戏类产品资产。","可共用应用治理能力，但不要求统一游戏业务实现。"],
+["Agents / 智能体","AI Agents","生态方向","围绕专业任务提供推理、知识、工具调用与流程执行的智能体。","产品智能体不等同于研发协作中的 AI Agent 角色。"],
+["Blocks / 能力资产","Blocks","生态方向","可被 AI Coding 或应用复用的 UI、交互和能力模块。","Block 不只是视觉组件，也可以表达交互和受控能力。"],
+["Design System","设计体系","公共体系","统一视觉语言、设计 Token、组件、交互、响应式规则和设计资产。","设计体系与 Core、共享能力并列，不是一个应用市场。"],
+["Shared Capabilities","共享能力","公共能力","跨应用复用的编辑器、智能体核心及其他经真实场景验证的公共能力。","只有存在真实跨应用消费者时，才值得抽象为公共能力。"],
+["App Center / 应用中心","Application Center","产品入口","帮助用户发现、进入和管理自己可用的应用。","应用中心是用户使用入口，不等于应用市场。"],
+["Game Center / 游戏中心","Game Center","产品入口","集中展示和进入游戏，保留游戏自身的玩法与体验。","游戏中心是游戏入口，不代表所有游戏都已迁入平台。"],
+["App Market / 应用市场","Application Market","生态分发","面向可信应用包的发现、审核、安装、升级和分发。","应用市场与应用中心不同；市场能力按阶段建设。"],
+["Block Market / Block 市场","Block Market","生态分发","展示和治理可复用 Block 资产，供开发者和 AI Coding 参考。","展示型资产目录不等于在线执行或交易市场。"],
+["OpenFive 轻站点","Site","应用形态","具有独立站点体验，可组合页面、导航、内容和 Block，并按需使用共享内容管理能力的应用形态。","轻站点是一种应用形态，不是另一套 CMS。"],
+["CMS","Content Management System","内容管理","用于内容创建、编辑、审核、组织、发布与管理的系统能力。","CMS 是后台系统能力，不因可被应用使用就自动成为独立应用。"],
+["Editor / 公共编辑器","Rich Text Editor","共享能力","提供统一的富文本编辑体验、内容结构和编辑交互。","编辑器是共享能力；具体平台输出可通过独立 Renderer 适配。"],
+["Identity Center / 统一身份","Identity Management","平台服务","管理登录身份、第三方身份绑定和账户关联的身份能力。","身份认证、账户授权和业务权限是相关但不同的概念。"],
+["Credential Center / 凭据中心","Credential Management","平台服务","集中管理第三方服务凭据的录入、验证、授权范围和使用边界。","凭据中心管理密钥生命周期，不应把密钥暴露给前端或公开仓库。"]
+]},
+environment:["environmentCards",[
+["Next.js","React Framework","应用框架","基于 React 的 Web 应用框架，提供路由、服务端渲染、构建和应用运行能力。","OpenFive 以 Next.js 作为主要应用框架。"],
+["React","UI Library","界面基础","用于构建组件化用户界面的 JavaScript 库。","负责界面组件与状态表达，不等于完整后端框架。"],
+["TypeScript","Typed JavaScript","开发语言","在 JavaScript 基础上增加静态类型系统，帮助发现类型错误并维护接口契约。","类型检查不能替代运行时校验。"],
+["PostgreSQL","Relational Database","数据存储","开源关系型数据库，支持事务、约束、索引和复杂查询。","持久化业务数据；生产数据与公开文档严格分离。"],
+["Drizzle ORM","TypeScript ORM","数据访问","面向 TypeScript 的 SQL ORM 与 Schema 工具，用于表达数据模型和数据库访问。","ORM 不替代迁移审查、备份与数据恢复策略。"],
+["Tailwind CSS","Utility-first CSS","样式体系","通过原子化工具类组合页面样式，支持统一设计令牌和响应式布局。","与 Design System 配合，而不是随意堆叠样式。"],
+["Radix UI","Accessible Primitives","交互组件","提供可访问性基础较好的无样式交互组件原语。","负责交互行为基础，视觉由产品设计体系定义。"],
+["Lucide","Icon Library","图标体系","一致的开源 SVG 图标集合。","使用成熟图标资产，不用手绘常见功能图标。"],
+["Tiptap","Rich Text Editor Framework","编辑器技术","基于 ProseMirror 的富文本编辑器框架，可通过扩展构建编辑体验。","编辑内核与平台 Renderer/输出适配器是不同层次。"],
+["Node.js","JavaScript Runtime","运行时","在服务器和开发工具链中执行 JavaScript 的运行环境。","Node 运行时版本需与框架和依赖兼容。"],
+["Docker","Container Platform","容器技术","将应用及其运行依赖封装为容器镜像，并提供隔离运行环境。","容器隔离不自动等于完整安全边界。"],
+["Docker Compose","Multi-container Orchestration","容器编排","使用声明式配置管理多个相关容器、网络和持久卷。","适合轻量应用栈，不等同 Kubernetes。"],
+["Nginx","Web Server / Reverse Proxy","Web 入口","常用 Web 服务器和反向代理，可处理 TLS、静态资源与请求转发。","公网入口与应用容器内部端口应分层管理。"],
+["Linux","Operating System","服务器系统","常见服务器操作系统家族，负责进程、文件、网络、用户和权限管理。","系统升级与安全配置应按实际环境变更管理。"]
+]},
+server:["serverCards",[
+["云服务器 / ECS","Cloud Virtual Machine","计算资源","云平台提供的虚拟计算实例，承载操作系统、容器运行时和应用服务。","CPU、内存、磁盘与网络决定可承载负载。"],
+["CPU","Central Processing Unit","计算资源","执行程序指令的处理器资源。","CPU 使用率高可能来自构建、并发请求或后台任务。"],
+["RAM / 内存","Random Access Memory","计算资源","进程运行时使用的高速工作内存。","内存不足可能触发进程退出或系统 OOM。"],
+["Swap / 交换空间","Swap Space","计算资源","在物理内存压力下使用磁盘作为补充的虚拟内存空间。","Swap 不是 RAM 的等价替代，持续大量使用会拖慢系统。"],
+["磁盘与文件系统","Storage / Filesystem","存储资源","保存系统文件、容器镜像、应用文件、日志和持久数据。","容量、IO 性能、权限和备份都需要关注。"],
+["端口","Network Port","网络基础","标识主机上网络服务入口的逻辑编号。","只开放业务真正需要的端口，避免把数据库直接暴露公网。"],
+["DNS","Domain Name System","网络基础","把域名解析为网络地址的分布式命名系统。","DNS 解析成功不代表目标服务健康。"],
+["TLS / HTTPS","Transport Layer Security","网络安全","通过加密和身份验证保护客户端与服务端之间的传输。","证书有效、域名匹配和安全配置共同决定 HTTPS 状态。"],
+["反向代理","Reverse Proxy","网络架构","由代理服务器接收外部请求，再转发给内部应用服务。","可以隐藏内部服务拓扑并统一处理 TLS 和路由。"],
+["防火墙","Firewall","网络安全","按规则控制进出网络流量。","变更规则需评估同机其他服务影响，不应整体关闭防护。"],
+["容器网络","Container Network","容器技术","为容器之间的服务发现和通信提供网络隔离与连接。","应用网络与公网网络应明确边界。"],
+["Volume / 持久卷","Persistent Volume","数据存储","将容器生命周期之外的数据持久保存。","删除容器不等于删除数据；卷删除是高风险操作。"],
+["最小权限","Least Privilege","安全原则","用户、进程和服务只获得完成任务所需的最低权限。","不要把管理员权限、宿主机目录或 Docker Socket 无差别交给应用。"]
+]},
+operations:["operationsCards",[
+["OpenFive 运维后台","Operations Console","日常运维入口","面向授权人员的产品化运维入口，承接版本同步、部署任务、状态查看和受控运维操作。","它是日常同步与运维操作入口，不是服务器管理面板。"],
+["宝塔面板","BT Panel","服务器管理工具","用于管理服务器基础环境、站点、Web 服务和系统组件的面板工具。","宝塔面板是服务器环境管理工具，不等于 OpenFive 运维后台。"],
+["部署控制器","Deployment Controller","自动交付","根据受控版本和部署策略执行预检、依赖处理、构建、迁移、启动、检查和结果回传。","控制器是执行程序，不是产品管理界面。"],
+["固定版本部署","Pinned Deployment","发布策略","使用明确的 Git Commit SHA 作为部署输入，避免部署过程中版本漂移。","不要以可变分支最新状态替代已确认的部署目标。"],
+["Commit SHA","Commit Identifier","版本标识","Git 提交对象的唯一内容标识，用于精确定位代码版本。","分支名会移动，Commit SHA 指向确定的提交。"],
+["构建","Build","交付步骤","把源码、依赖和配置转换为可运行的应用产物。","构建成功不等于部署成功或业务验收通过。"],
+["数据库迁移","Database Migration","数据演进","以可追踪脚本变更数据库结构或数据，使应用版本与 Schema 保持兼容。","迁移必须考虑备份、兼容窗口、失败恢复和重复执行安全。"],
+["Schema","Database Schema","数据结构","数据库中表、字段、索引、约束和关系等结构定义。","Schema 变更与应用代码需要保持兼容。"],
+["备份","Backup","数据保护","为数据和关键配置创建可恢复副本。","有备份不代表可恢复；重要变更前要明确恢复条件。"],
+["恢复 / 回退","Restore / Rollback","故障恢复","恢复数据或应用到已知可用状态。","代码回退不等于数据库回退；数据恢复必须单独评估。"],
+["健康检查","Health Check","运行监测","通过进程、端口、依赖和应用响应等信号判断服务是否可用。","容器处于 Running 不等于应用业务健康。"],
+["日志","Logs","诊断信息","记录应用、系统和部署过程中的事件与错误。","日志应脱敏，不能包含密钥、个人信息或真实患者数据。"],
+["CI / CD","Continuous Integration / Delivery","自动化工程","CI 自动执行代码检查和测试；CD 将经过验证的版本交付到目标环境。","自动化通过不等于人工产品验收。"],
+["GitHub Pages","Static Site Hosting","静态站点发布","托管 HTML、CSS、JavaScript 等静态网站内容。","适合文档和门户，不运行需要常驻进程的后端服务。"],
+["环境变量","Environment Variables","配置管理","将部署环境差异化配置从源码中分离。","敏感值通过安全配置注入，不提交到 Git。"]
+]},
+engineering:["engineeringCards",[
+["FiveLoop","Human-AI Delivery Loop","协作方法","以人作决策、AI 执行、人机共同设计为核心的协作与交付方法。","人负责目标、授权和验收；AI 承担可委托的执行工作。"],
+["AI Coding","AI-assisted Software Development","研发方式","由 AI 参与理解代码、实现功能、编写测试、修复问题和维护工程。","AI 生成代码仍需真实验证、版本管理和权限边界。"],
+["Git Repository","Source Repository","工程资产","保存源码、文档、配置、历史和协作记录的版本化中心。","仓库是工程事实源，不等于运行中的服务器。"],
+["Branch / 分支","Git Branch","版本协作","指向某个提交的可移动引用，用于隔离一组变更。","分支是协作边界，不是独立的产品版本承诺。"],
+["Pull Request","PR","代码审查","提出将一个分支的变更合并到目标分支的协作请求。","PR 可用于讨论、差异审查和自动检查。"],
+["Merge / 合并","Git Merge","版本整合","把已审核的变更整合进目标分支。","PR 创建、PR 批准、合并和部署是不同状态。"],
+["ITERATION","Iteration Specification","需求规格","描述一次迭代的目标、范围、验收标准、依赖和授权边界的唯一规格。","需求文档不自动等于研发启动授权。"],
+["DEVPLAN","Development Plan","研发计划","将冻结需求转化为可执行任务、源码锚点、依赖和验证动作。","研发执行以唯一有效任务计划和授权为准。"],
+["API First","API-first Design","架构原则","优先定义稳定、可理解、可验证的 API 契约，再组织调用方实现。","接口契约应明确输入、输出、错误、权限和版本兼容。"],
+["AI Coding First","AI-first Engineering","工程原则","从 AI 可理解、可调用、可验证的角度设计工程资产与开发体验。","不是让 AI 无约束执行，而是让工具、接口和边界清晰。"],
+["OPC","One Person Company","组织形态","以个人为核心、借助 AI 和外部专业服务完成产品经营的轻型组织形态。","OPC 是组织与经营模式，不是某种技术框架。"],
+["PWA","Progressive Web App","Web 应用形态","通过 Web 技术提供可安装、可离线和类应用体验。","PWA 能力受浏览器和操作系统支持程度影响。"],
+["RBAC","Role-Based Access Control","权限模型","根据角色分配系统操作权限。","角色权限需要结合资源归属和服务端校验。"],
+["Multi-tenancy","多租户","架构模式","一套系统服务多个相互隔离的组织或客户租户。","团队协作不自动意味着系统已经采用多租户架构。"]
+]},
+glossary:["glossaryCards",[
+["API","Application Programming Interface","接口术语","软件之间约定如何请求能力、传递数据和处理结果的接口。","API 应具备明确契约、认证授权、错误语义和版本策略。"],
+["SDK","Software Development Kit","开发工具","为某个平台或服务提供的一组开发库、工具和示例。","SDK 通常封装 API，但不等于服务本身。"],
+["CLI","Command Line Interface","开发工具","通过命令行执行项目创建、检查、构建或发布任务的交互方式。","CLI 是工具入口，不是必须独立建设的产品。"],
+["Manifest","Application Manifest","应用描述","以结构化文件描述应用身份、入口、能力、依赖和权限声明。","声明不等于授权；运行时必须验证并执行权限约束。"],
+["Registry","Registry","注册目录","记录可识别资产及其元数据、版本和状态的目录或服务。","Registry 是可信登记来源，不是简单的文件列表。"],
+["Lockfile","Dependency Lockfile","依赖管理","锁定完整依赖解析结果，确保不同环境安装一致。","不能手工猜测或伪造锁文件。"],
+["Migration Ledger","迁移账本","数据治理","记录数据库迁移执行状态、版本和结果的机制。","账本状态必须与真实 Schema 和迁移结果一致。"],
+["Authentication","身份认证","安全术语","确认访问者或系统主体是谁。","登录成功只证明身份，不自动代表拥有资源权限。"],
+["Authorization","访问授权","安全术语","判断某个主体是否有权执行特定操作或访问资源。","授权必须在服务端强制执行。"],
+["Audit Log","审计日志","安全术语","记录关键身份、权限和管理操作的可追溯事件。","审计记录应可追踪且避免写入敏感凭据。"],
+["Renderer","内容渲染器","内容输出","将结构化内容转换为目标平台可展示或发布的格式。","Renderer 可以独立适配输出平台，不必替换编辑内核。"],
+["Responsive Design","响应式设计","体验设计","让同一产品界面适配不同屏幕尺寸和输入方式。","PC 与移动端应保持信息层级一致，并按场景优化操作。"],
+["SEO","Search Engine Optimization","内容发现","通过语义、结构和内容质量提升搜索引擎可发现性。","SEO 不等于堆叠关键词。"],
+["GEO","Generative Engine Optimization","内容发现","提升内容在生成式搜索和 AI 答案中的可理解、可引用程度。","重点是可靠事实、清晰结构和可验证来源。"],
+["SaaS Starter","SaaS Starter","工程基座","提供账户、认证、团队、订阅等通用基础能力的应用起始工程。","继承上游能力并持续跟踪，不应无必要重写。"],
+["H5","Mobile Web","终端形态","通常指面向移动浏览器的 Web 页面或体验。","H5 是终端呈现方式，不是独立技术框架。"],
+["Open Source License","开源许可证","开源合规","规定软件复制、修改、分发和使用条件的法律许可文本。","使用开源依赖前需核对许可证、NOTICE 和分发义务。"]
+]},
+boundaries:["boundaryCards",[
+["运维后台 ≠ 宝塔面板","Console ≠ Server Panel","职责边界","运维后台负责 OpenFive 日常版本同步与运维操作；宝塔面板负责服务器环境管理。","产品化运维入口与底层服务器管理工具不能混称。"],
+["GitHub main ≠ 线上运行版本","Source ≠ Runtime","版本边界","main 是仓库当前分支指向；线上运行版本是实际部署并运行的固定提交。","只有真实运行回执才能证明当前线上版本。"],
+["Commit ≠ Push ≠ Merge ≠ Deploy","Git Lifecycle","协作边界","Commit 保存本地版本，Push 上传远端，Merge 合入目标分支，Deploy 部署到运行环境。","四者是不同动作，不能用一个状态替代。"],
+["容器运行 ≠ 应用健康","Running ≠ Healthy","运行边界","容器进程存在不代表数据库连接、应用路由和核心业务都正常。","需要健康检查和关键业务冒烟。"],
+["代码回退 ≠ 数据库回退","Code Rollback ≠ Data Restore","数据边界","代码可切回旧版本，但数据库结构或数据可能已发生不可逆变化。","迁移必须设计兼容、备份和恢复策略。"],
+["身份认证 ≠ 访问授权","Authentication ≠ Authorization","安全边界","认证回答“你是谁”，授权回答“你能做什么”。","每个资源操作都应检查实际权限。"],
+["应用中心 ≠ 应用市场","App Center ≠ App Market","产品边界","应用中心服务用户发现和进入可用应用；应用市场服务可信应用包的分发与生命周期。","入口与分发机制是不同产品能力。"],
+["应用 ≠ 游戏","Apps ≠ Games","产品边界","应用与游戏可以共享底层注册和治理契约，但保留不同的业务逻辑和用户体验。","底层统一，业务不强行统一。"],
+["规划能力 ≠ 已上线能力","Roadmap ≠ Release","产品边界","路线图表达方向和顺序；已上线能力必须有真实发布与验收依据。","对外介绍时明确区分已交付、建设中和规划中。"],
+["公开说明 ≠ 生产操作手册","Public Guide ≠ Runbook","安全边界","公开百科用于解释概念和架构；生产运维操作需要授权、受控入口和内部资料。","不要将服务器地址、密钥、真实日志或危险操作步骤公开。"]
+]}
+};
+const all=Object.entries(groups).flatMap(([key,[target,items]])=>items.map(x=>({section:key,target,title:x[0],en:x[1],tag:x[2],description:x[3],detail:x[4]})));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+Object.entries(groups).forEach(([key,[target,items]])=>{
+ const root=document.getElementById(target);
+ root.innerHTML=items.map(x=>'<article class="atlas-card" data-search="'+esc(x.join(" "))+'"><div class="atlas-card-top"><div><h3>'+esc(x[0])+'</h3><span class="en">'+esc(x[1])+'</span></div><span class="atlas-tag">'+esc(x[2])+'</span></div><p>'+esc(x[3])+'</p><div class="detail">'+esc(x[4])+'</div></article>').join("");
+});
+const input=document.getElementById("atlasSearch"),count=document.getElementById("atlasCount");
+function search(){const q=input.value.trim().toLowerCase();let n=0;document.querySelectorAll(".atlas-card").forEach(card=>{const show=!q||card.dataset.search.toLowerCase().includes(q);card.hidden=!show;if(show)n++});count.textContent=q?"找到 "+n+" 条相关知识":"共 "+all.length+" 条知识条目"}
+input.addEventListener("input",search);
+document.getElementById("atlasNav").addEventListener("click",e=>{const b=e.target.closest("button[data-target]");if(!b)return;document.querySelectorAll(".atlas-nav button").forEach(x=>x.classList.toggle("active",x===b));document.getElementById(b.dataset.target).scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("themeToggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
+let ticking=false;window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const sections=[...document.querySelectorAll(".atlas-section")];let active="overview";sections.forEach(s=>{if(s.getBoundingClientRect().top<150)active=s.id});document.querySelectorAll(".atlas-nav button").forEach(b=>b.classList.toggle("active",b.dataset.target===active));ticking=false})},{passive:true});
+search();
+})();
+</script>
+</body></html>
