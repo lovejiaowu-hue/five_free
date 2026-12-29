@@ -6,6 +6,8 @@ const read = p => fs.readFileSync(p, "utf8");
 const html = read("index.html");
 const openfivePage = read("openfive.html");
 if (!html.includes('href="./openfive.html">OpenFive 百科</a>') || !openfivePage.includes("OPENFIVE / PLATFORM FIELD GUIDE") || !openfivePage.includes("运维后台 ≠ 宝塔面板")) throw Error("OpenFive public knowledge page or portal entry missing");
+const openfiveCardCount = (openfivePage.match(/class="atlas-card"/g) || []).length;
+if (openfiveCardCount !== 104 || openfivePage.includes("root.innerHTML")) throw Error("OpenFive public knowledge page must contain 104 static cards; found " + openfiveCardCount);
 const site = read("assets/js/site.js");
 const flash = read("assets/js/flashcards.js");
 const vocab = read("assets/js/vocabulary.js");
