@@ -4,6 +4,7 @@ on:
     paths:
       - 'README.md'
       - 'index.html'
+      - 'openfive.html'
       - 'docs/**'
       - 'assets/**'
       - 'experience/**'
